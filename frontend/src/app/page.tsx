@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import {
   Box,
   Camera,
@@ -26,10 +28,13 @@ import {
   ScanAnalysisResult,
   UserProfile,
 } from "@/lib/api";
+import LandingHero from "@/components/LandingHero";
 import SmartScanner from "@/components/SmartScanner";
 import CadStudio from "@/components/CadStudio";
 import FitVerification from "@/components/FitVerification";
 import LibraryNetwork from "@/components/LibraryNetwork";
+
+gsap.registerPlugin(useGSAP);
 
 type TabId = "dashboard" | "scanner" | "cad" | "library" | "history" | "verify" | "settings";
 
@@ -49,6 +54,7 @@ export default function Home() {
 
   // App navigation & shared workflow state
   const [activeTab, setActiveTab] = useState<TabId>("dashboard");
+  const mainRef = useRef<HTMLDivElement | null>(null);
   const [stats, setStats] = useState<{
     total_scans: number;
     generated_designs: number;
@@ -89,6 +95,21 @@ export default function Home() {
     screw_length: 14.0,
   });
   const [activeProjectId, setActiveProjectId] = useState<number | undefined>(undefined);
+
+  useGSAP(
+    () => {
+      if (!user) return;
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".tab-panel",
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+        );
+      });
+    },
+    { dependencies: [activeTab, user], scope: mainRef }
+  );
 
   const refreshStats = async () => {
     try {
@@ -182,130 +203,28 @@ export default function Home() {
     setActiveTab("cad");
   };
 
-  // --- MODULE A: AUTH SCREEN ---
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#F7F8FA] flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-indigo-900 text-white flex items-center justify-center font-bold text-lg">
-                M
-              </div>
-              <div>
-                <h1 className="font-bold text-xl text-slate-900">{t.appName}</h1>
-                <p className="text-xs text-slate-500">Repair-Part CAD & 3D Print</p>
-              </div>
-            </div>
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as Lang)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white"
-            >
-              <option value="en">English</option>
-              <option value="hi">हिंदी</option>
-              <option value="mr">मराठी</option>
-            </select>
-          </div>
-
-          <div className="flex rounded-xl bg-slate-100 p-1">
-            <button
-              type="button"
-              onClick={() => setAuthMode("login")}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
-                authMode === "login" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              Phone Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => setAuthMode("register")}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
-                authMode === "register" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600"
-              }`}
-            >
-              New Workshop
-            </button>
-          </div>
-
-          <form onSubmit={handleAuthSubmit} className="space-y-3.5">
-            {authMode === "register" && (
-              <>
-                <input
-                  type="text"
-                  required
-                  value={regName}
-                  onChange={(e) => setRegName(e.target.value)}
-                  placeholder="Your Name (e.g. Suresh Mistri)"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                />
-                <input
-                  type="text"
-                  value={regWorkshop}
-                  onChange={(e) => setRegWorkshop(e.target.value)}
-                  placeholder="Workshop Name"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                />
-                <input
-                  type="text"
-                  value={regCity}
-                  onChange={(e) => setRegCity(e.target.value)}
-                  placeholder="City (e.g. Pune, Nashik)"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
-                />
-              </>
-            )}
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">
-                Phone Number
-              </label>
-              <input
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono-tech"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">4-Digit PIN</label>
-              <input
-                type="password"
-                required
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono-tech"
-              />
-            </div>
-
-            {authError && (
-              <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
-                {authError}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="w-full min-h-11 py-3 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-sm"
-            >
-              {t.loginBtn}
-            </button>
-          </form>
-
-          <div className="pt-2 border-t border-slate-100">
-            <button
-              type="button"
-              onClick={handleDemoLogin}
-              className="w-full min-h-11 py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-sm border border-blue-200"
-            >
-              {t.demoLoginBtn}
-            </button>
-          </div>
-        </div>
-      </div>
+      <LandingHero
+        lang={lang}
+        setLang={setLang}
+        t={t}
+        authMode={authMode}
+        setAuthMode={setAuthMode}
+        phone={phone}
+        setPhone={setPhone}
+        pin={pin}
+        setPin={setPin}
+        regName={regName}
+        setRegName={setRegName}
+        regWorkshop={regWorkshop}
+        setRegWorkshop={setRegWorkshop}
+        regCity={regCity}
+        setRegCity={setRegCity}
+        authError={authError}
+        onAuthSubmit={handleAuthSubmit}
+        onDemoLogin={handleDemoLogin}
+      />
     );
   }
 
@@ -320,17 +239,19 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] pb-20 md:pb-8">
-      {/* Top Industrial Header */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div ref={mainRef} className="min-h-screen bg-[#0B1619] text-slate-100 bg-blueprint-grid pb-20 md:pb-10">
+      {/* Top Dark Studio Header */}
+      <header className="sticky top-0 z-30 bg-[#0B1619]/90 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-900 text-white flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-xl bg-[#5EFF88] text-[#0B1619] flex items-center justify-center font-display font-bold">
               M
             </div>
             <div>
-              <div className="font-bold text-slate-900 leading-tight">{t.appName}</div>
-              <div className="text-[11px] text-slate-500 hidden sm:block">{user.workshop_name}</div>
+              <div className="font-display font-bold text-white leading-tight">{t.appName}</div>
+              <div className="text-[11px] font-mono-tech text-[#5EFF88] hidden sm:block">
+                {user.workshop_name}
+              </div>
             </div>
           </div>
 
@@ -341,10 +262,10 @@ export default function Home() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                   activeTab === item.id
-                    ? "bg-indigo-900 text-white"
-                    : "text-slate-600 hover:bg-slate-100"
+                    ? "bg-[#5EFF88] text-[#0B1619] font-bold"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 {item.icon}
@@ -357,7 +278,7 @@ export default function Home() {
             <select
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white"
+              className="px-2.5 py-1.5 rounded-lg border border-white/15 bg-[#132226] text-xs font-semibold text-white"
             >
               <option value="en">EN</option>
               <option value="hi">HI</option>
@@ -367,7 +288,7 @@ export default function Home() {
               type="button"
               onClick={() => setUser(null)}
               title="Sign Out"
-              className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
+              className="p-2 rounded-lg border border-white/15 bg-[#132226] text-slate-300 hover:text-white hover:border-white/30 cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -376,25 +297,37 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-6">
+      <main className="max-w-7xl mx-auto px-4 py-6 tab-panel">
         {activeTab === "dashboard" && (
           <div className="space-y-6">
-            {/* Hero Action Banner */}
-            <div className="bg-indigo-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-2 max-w-xl">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-blue-500/20 text-blue-200 px-3 py-1 rounded-full border border-blue-400/30">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Safety-Checked Parametric CAD
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.tagline}</h1>
-                <p className="text-sm text-slate-300">
-                  Capture a broken cabinet knob, clip, cap, or latch on an ArUco mat — get millimeter dimensions and a printable STL/3MF file in minutes.
-                </p>
+            {/* Hero Action Banner with HelloMistri Mascot */}
+            <div className="bg-gradient-to-br from-[#132226] to-[#0D1A1E] border border-white/12 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="flex items-center gap-5">
+                <div className="hidden sm:block w-20 h-20 rounded-full bg-white p-1 border-2 border-[#5EFF88] shrink-0 comic-shadow">
+                  <img
+                    src="/mascot-mistri.png"
+                    alt="HelloMistri Mascot"
+                    className="w-full h-full object-contain rounded-full"
+                  />
+                </div>
+                <div className="space-y-2 max-w-xl">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono-tech font-semibold bg-[#5EFF88]/10 text-[#5EFF88] px-3 py-1 rounded-full border border-[#5EFF88]/30">
+                    <ShieldCheck className="w-3.5 h-3.5" /> SAFETY-CHECKED PARAMETRIC CAD
+                  </span>
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                    {t.tagline}
+                  </h1>
+                  <p className="text-sm text-slate-300">
+                    Capture a broken cabinet knob, clip, cap, or latch on an ArUco mat — get millimeter dimensions and a printable STL/3MF file in minutes.
+                  </p>
+                </div>
               </div>
+
               <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setActiveTab("scanner")}
-                  className="min-h-12 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm"
+                  className="min-h-12 px-6 py-3.5 rounded-xl bg-[#5EFF88] hover:bg-[#4ae874] text-[#0B1619] font-display font-bold text-sm flex items-center justify-center gap-2 comic-shadow-mint cursor-pointer"
                 >
                   <Camera className="w-5 h-5" />
                   {t.ctaScan}
@@ -402,9 +335,9 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("library")}
-                  className="min-h-12 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center gap-2 border border-white/20"
+                  className="min-h-12 px-5 py-3.5 rounded-xl bg-[#0B1619] hover:bg-[#172a2f] text-white font-display font-bold text-sm flex items-center justify-center gap-2 border border-white/15 cursor-pointer"
                 >
-                  <Library className="w-5 h-5" />
+                  <Library className="w-5 h-5 text-[#5EFF88]" />
                   {t.ctaLibrary}
                 </button>
               </div>
@@ -413,50 +346,54 @@ export default function Home() {
             {/* 4 KPI Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { label: t.totalScans, value: stats?.total_scans ?? 0, icon: <Camera className="w-5 h-5 text-blue-600" /> },
-                { label: t.generatedDesigns, value: stats?.generated_designs ?? 0, icon: <Box className="w-5 h-5 text-indigo-700" /> },
-                { label: t.verifiedParts, value: stats?.verified_parts ?? 0, icon: <CheckCircle2 className="w-5 h-5 text-emerald-600" /> },
-                { label: t.savedDesigns, value: stats?.saved_designs ?? 4, icon: <FolderKanban className="w-5 h-5 text-slate-700" /> },
+                { label: t.totalScans, value: stats?.total_scans ?? 0, icon: <Camera className="w-5 h-5 text-[#5EFF88]" /> },
+                { label: t.generatedDesigns, value: stats?.generated_designs ?? 0, icon: <Box className="w-5 h-5 text-blue-400" /> },
+                { label: t.verifiedParts, value: stats?.verified_parts ?? 0, icon: <CheckCircle2 className="w-5 h-5 text-emerald-400" /> },
+                { label: t.savedDesigns, value: stats?.saved_designs ?? 4, icon: <FolderKanban className="w-5 h-5 text-slate-300" /> },
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex items-center justify-between"
+                  className="bg-[#132226] rounded-2xl border border-white/10 p-4 sm:p-5 flex items-center justify-between"
                 >
                   <div>
-                    <div className="text-xs font-semibold text-slate-500">{card.label}</div>
-                    <div className="text-2xl font-bold text-slate-900 mt-1">{card.value}</div>
+                    <div className="text-xs font-semibold text-slate-400">{card.label}</div>
+                    <div className="font-mono-tech text-2xl font-bold text-white mt-1">
+                      {card.value}
+                    </div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">{card.icon}</div>
+                  <div className="p-2.5 rounded-xl bg-[#0B1619] border border-white/10">
+                    {card.icon}
+                  </div>
                 </div>
               ))}
             </div>
 
             {/* Recent Projects */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-bold text-slate-900">{t.recentProjects}</h2>
+                <h2 className="font-display font-bold text-white">{t.recentProjects}</h2>
                 <button
                   type="button"
                   onClick={() => setActiveTab("cad")}
-                  className="text-xs font-bold text-blue-600 hover:underline"
+                  className="text-xs font-mono-tech font-bold text-[#5EFF88] hover:underline cursor-pointer"
                 >
                   Open 3D Studio →
                 </button>
               </div>
               {stats?.recent_projects && stats.recent_projects.length > 0 ? (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-white/10">
                   {stats.recent_projects.map((p) => (
                     <div key={p.id} className="py-3 flex items-center justify-between gap-3 text-sm">
                       <div>
-                        <div className="font-semibold text-slate-900">{p.title}</div>
-                        <div className="text-xs text-slate-500 capitalize">
+                        <div className="font-semibold text-white">{p.title}</div>
+                        <div className="text-xs font-mono-tech text-slate-400 capitalize">
                           {p.category.replace(/_/g, " ")} • {p.status}
                         </div>
                       </div>
                       {p.stl_filename && (
                         <a
                           href={`${API_BASE}/api/cad/download/${p.stl_filename}`}
-                          className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800"
+                          className="px-3 py-1.5 rounded-lg bg-[#0B1619] hover:border-[#5EFF88]/50 border border-white/15 text-xs font-bold text-[#5EFF88]"
                         >
                           Download STL
                         </a>
@@ -465,8 +402,8 @@ export default function Home() {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-slate-500">
-                  No scans yet. Click <strong>{t.ctaScan}</strong> to scan your first broken part or load the ArUco sample knob.
+                <p className="text-sm text-slate-400">
+                  No scans yet. Click <strong className="text-white">{t.ctaScan}</strong> to scan your first broken part or load the ArUco sample knob.
                 </p>
               )}
             </div>
@@ -500,19 +437,19 @@ export default function Home() {
         )}
 
         {activeTab === "history" && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
             <div className="flex items-center gap-2">
-              <Printer className="w-5 h-5 text-indigo-700" />
-              <h2 className="text-lg font-bold text-slate-900">Print Job History</h2>
+              <Printer className="w-5 h-5 text-[#5EFF88]" />
+              <h2 className="font-display text-lg font-bold text-white">Print Job History</h2>
             </div>
             {printJobs.length === 0 ? (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-slate-400">
                 No print profiles saved yet. Generate a 3D model in 3D Studio and save a print job.
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-600">
+                  <thead className="bg-[#0B1619] text-slate-300">
                     <tr>
                       <th className="px-3 py-2.5">Part</th>
                       <th className="px-3 py-2.5">Printer</th>
@@ -522,10 +459,10 @@ export default function Home() {
                       <th className="px-3 py-2.5">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-white/10">
                     {printJobs.map((j) => (
-                      <tr key={j.id}>
-                        <td className="px-3 py-2.5 font-semibold text-slate-900">{j.part_title}</td>
+                      <tr key={j.id} className="text-slate-200">
+                        <td className="px-3 py-2.5 font-semibold text-white">{j.part_title}</td>
                         <td className="px-3 py-2.5">{j.printer_name}</td>
                         <td className="px-3 py-2.5 font-mono-tech">{j.material}</td>
                         <td className="px-3 py-2.5 font-mono-tech">
@@ -535,7 +472,7 @@ export default function Home() {
                           {j.estimated_minutes}m • {j.estimated_grams}g
                         </td>
                         <td className="px-3 py-2.5">
-                          <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">
+                          <span className="px-2 py-0.5 rounded-full bg-[#5EFF88]/15 text-[#5EFF88] font-semibold">
                             {j.status}
                           </span>
                         </td>
@@ -549,27 +486,27 @@ export default function Home() {
         )}
 
         {activeTab === "settings" && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5 max-w-2xl">
+          <div className="bg-[#132226] rounded-2xl border border-white/10 p-6 space-y-5 max-w-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-indigo-100 text-indigo-900 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-[#5EFF88]/15 text-[#5EFF88] border border-[#5EFF88]/30 flex items-center justify-center">
                 <User className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-900">{user.name}</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="font-display text-lg font-bold text-white">{user.name}</h2>
+                <p className="text-xs font-mono-tech text-slate-400">
                   {user.workshop_name} • {user.city} • +91 {user.phone}
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2 pt-3 border-t border-slate-100">
-              <label className="block text-xs font-semibold text-slate-700">
+            <div className="space-y-2 pt-3 border-t border-white/10">
+              <label className="block text-xs font-semibold text-slate-300">
                 Interface Language (English / हिंदी / मराठी)
               </label>
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value as Lang)}
-                className="w-full sm:w-64 px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                className="w-full sm:w-64 px-3 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm"
               >
                 <option value="en">English</option>
                 <option value="hi">हिंदी (Hindi)</option>
@@ -577,8 +514,10 @@ export default function Home() {
               </select>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
-              <div className="font-bold text-slate-800">ArUco Calibration Mat Spec</div>
+            <div className="p-4 rounded-xl bg-[#0B1619] border border-white/10 text-xs text-slate-300 space-y-1">
+              <div className="font-bold text-[#5EFF88] font-mono-tech">
+                ArUco Calibration Mat Spec
+              </div>
               <p>
                 Use 4×4_50 ArUco corner markers (IDs 0–3) spanning 140 × 140 mm for automatic perspective warp and millimeter scale calibration.
               </p>
@@ -588,14 +527,14 @@ export default function Home() {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 flex justify-around py-1.5 px-1">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B1619]/95 backdrop-blur-md border-t border-white/10 flex justify-around py-1.5 px-1">
         {navItems.slice(0, 5).map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setActiveTab(item.id)}
             className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold ${
-              activeTab === item.id ? "text-blue-600" : "text-slate-500"
+              activeTab === item.id ? "text-[#5EFF88]" : "text-slate-400"
             }`}
           >
             {item.icon}
