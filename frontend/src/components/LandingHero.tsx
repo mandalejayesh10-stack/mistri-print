@@ -10,6 +10,7 @@ import {
   Camera,
   CheckCircle2,
   Cog,
+  Film,
   Ruler,
   Sparkles,
   Terminal,
@@ -39,6 +40,7 @@ interface LandingHeroProps {
   authError: string | null;
   onAuthSubmit: (e: React.FormEvent) => void;
   onDemoLogin: () => void;
+  onOpenDemo: () => void;
 }
 
 const CONSOLE_LOGS = [
@@ -68,6 +70,7 @@ export default function LandingHero({
   authError,
   onAuthSubmit,
   onDemoLogin,
+  onOpenDemo,
 }: LandingHeroProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const authRef = useRef<HTMLDivElement | null>(null);
@@ -294,8 +297,16 @@ export default function LandingHero({
             </select>
             <button
               type="button"
+              onClick={onOpenDemo}
+              className="px-3.5 py-2 rounded-xl border-2 border-[#0F294D]/20 bg-white hover:bg-slate-50 text-[#0F294D] text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition cursor-pointer"
+            >
+              <Film className="w-3.5 h-3.5 text-[#1D4ED8]" />
+              Demo Film
+            </button>
+            <button
+              type="button"
               onClick={scrollToAuth}
-              className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold transition cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer"
             >
               {t.loginBtn}
             </button>
@@ -361,8 +372,16 @@ export default function LandingHero({
               </button>
               <button
                 type="button"
+                onClick={onOpenDemo}
+                className="min-h-13 px-5 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-sm border-2 border-[#0F294D] comic-shadow flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer"
+              >
+                <Film className="w-4 h-4 text-[#FACC15]" />
+                Watch 2-Min Demo Film
+              </button>
+              <button
+                type="button"
                 onClick={scrollToAuth}
-                className="min-h-13 px-5 py-3.5 rounded-xl bg-[#DC2626] hover:bg-[#b91c1c] text-white font-bold text-sm border-2 border-[#0F294D] comic-shadow flex items-center justify-center gap-2 transition cursor-pointer"
+                className="min-h-13 px-5 py-3.5 rounded-xl bg-[#DC2626] hover:bg-[#b91c1c] text-white font-bold text-sm border-2 border-[#0F294D] comic-shadow flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer"
               >
                 {t.loginTitle}
               </button>

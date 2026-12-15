@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  --font-display: "Space Grotesk";
+  --font-sans: "Plus Jakarta Sans";
+  --font-mono: "JetBrains Mono";
   --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;

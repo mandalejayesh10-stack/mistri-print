@@ -1,0 +1,11 @@
+{
+  "name": "Mistri Print",
+  "description": "Mobile-first AI reverse engineering, calibrated dimension estimation, parametric CAD generation, and 3D printing assistant for local repair workers.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

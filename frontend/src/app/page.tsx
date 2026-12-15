@@ -7,6 +7,7 @@ import {
   Box,
   Camera,
   CheckCircle2,
+  Film,
   FolderKanban,
   History,
   LayoutDashboard,
@@ -34,10 +35,11 @@ import SmartScanner from "@/components/SmartScanner";
 import CadStudio from "@/components/CadStudio";
 import FitVerification from "@/components/FitVerification";
 import LibraryNetwork from "@/components/LibraryNetwork";
+import DemoVideoStudio from "@/components/DemoVideoStudio";
 
 gsap.registerPlugin(useGSAP);
 
-type TabId = "dashboard" | "scanner" | "cad" | "library" | "history" | "verify" | "settings";
+type TabId = "dashboard" | "scanner" | "cad" | "library" | "history" | "verify" | "demo" | "settings";
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
@@ -55,6 +57,7 @@ export default function Home() {
 
   // App navigation & shared workflow state
   const [activeTab, setActiveTab] = useState<TabId>("dashboard");
+  const [showPublicDemo, setShowPublicDemo] = useState(false);
   const mainRef = useRef<HTMLDivElement | null>(null);
   const [stats, setStats] = useState<{
     total_scans: number;
@@ -225,6 +228,23 @@ export default function Home() {
     setActiveTab("cad");
   };
 
+  if (!user && showPublicDemo) {
+    return (
+      <div className="min-h-screen bg-[#F8FAFC] text-[#0F294D]">
+        <div className="max-w-7xl mx-auto px-4 py-6">
+          <DemoVideoStudio
+            onBackToApp={() => setShowPublicDemo(false)}
+            onOpenScanner={() => {
+              handleDemoLogin();
+              setShowPublicDemo(false);
+              setActiveTab("scanner");
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
+
   if (!user) {
     return (
       <LandingHero
@@ -246,6 +266,7 @@ export default function Home() {
         authError={authError}
         onAuthSubmit={handleAuthSubmit}
         onDemoLogin={handleDemoLogin}
+        onOpenDemo={() => setShowPublicDemo(true)}
       />
     );
   }
@@ -256,6 +277,7 @@ export default function Home() {
     { id: "cad", label: t.navCad, icon: <Box className="w-4 h-4" /> },
     { id: "library", label: t.navLibrary, icon: <Library className="w-4 h-4" /> },
     { id: "verify", label: t.navVerify, icon: <Ruler className="w-4 h-4" /> },
+    { id: "demo", label: t.navDemo, icon: <Film className="w-4 h-4" /> },
     { id: "history", label: t.navPrint, icon: <History className="w-4 h-4" /> },
     { id: "settings", label: t.navSettings, icon: <SettingsIcon className="w-4 h-4" /> },
   ];
@@ -504,6 +526,12 @@ export default function Home() {
             title={cadTitle}
             originalParams={cadParams}
             projectId={activeProjectId}
+          />
+        )}
+
+        {activeTab === "demo" && (
+          <DemoVideoStudio
+            onOpenScanner={() => setActiveTab("scanner")}
           />
         )}
 
