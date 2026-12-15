@@ -1,73 +1,92 @@
 # Mistri Print
 
-**AI-Powered Mobile Reverse Engineering & 3D Repair Manufacturing Platform**
+Turn a smartphone photo of a broken household part into a calibrated, printable 3D replacement model in minutes.
 
-Mistri Print transforms an ordinary smartphone into a repair-part scanning, calibrated measurement, parametric CAD generation, and 3D-printing assistant built for local Indian repair workers (*mistris*), furniture workshops, and makerspaces.
-
----
-
-## Core Architecture
-
-- **Frontend (`frontend/`)**: Next.js 15+, React 19, TypeScript, Tailwind CSS v4, Three.js (`OrbitControls`), Lucide Icons, Web Speech API (Hindi/English voice commands), English / हिंदी / मराठी localization.
-- **Backend (`backend/`)**: Python FastAPI, Pydantic, SQLAlchemy (SQLite for zero-config local development, PostgreSQL-ready via `DATABASE_URL`).
-- **Computer Vision (`backend/app/cv_engine.py`)**: OpenCV (`cv2.aruco` `DICT_4X4_50` marker detection, 4-point perspective warp, Canny + morphological contour segmentation, geometric shape descriptors, image quality checks).
-- **Parametric CAD Generator (`backend/app/cad_generator.py`)**: Procedural watertight mesh generation with constraint validation, exporting real binary **STL** and **3MF** files for 4 templates:
-  1. `cabinet_knob` (Round Cabinet Knob with screw bore)
-  2. `cylindrical_cap` (Cylindrical Cap)
-  3. `plastic_clip` (U-Channel Plastic Clip)
-  4. `mechanical_latch` (Basic Mechanical Latch)
-- **Safety Engine (`backend/app/safety_engine.py`)**: Conservative rule-based gate rejecting gas, electrical safety, flame/high-temp, pressure-bearing, critical load-bearing, vehicle safety, and medical equipment parts.
+Built for our hackathon to help local Indian repair workers (*mistris*), furniture shops, and makerspaces replace small broken parts—like cabinet knobs, plastic clips, caps, and latches—that manufacturers don't sell separately.
 
 ---
 
-## Quick Start (Local Development)
+## The Problem
 
-### 1. Start the Backend (FastAPI + OpenCV)
+When a ₹30 plastic clip or cabinet knob breaks, people often end up replacing an entire drawer, door, or appliance because exact spare parts aren't sold in local hardware stores. Local repair technicians need a simple, mobile-first tool that works in English, हिंदी, and मराठी without requiring CAD expertise.
+
+---
+
+## How Our Algorithm Works
+
+Instead of guessing 3D geometry from a single uncalibrated photo, Mistri Print uses a 4-stage computer vision and parametric CAD pipeline:
+
+1. **ArUco Mat Calibration & Perspective Correction (`backend/app/cv_engine.py`)**
+   - The user places the broken part on a printable 140 × 140 mm mat with four `DICT_4X4_50` ArUco corner markers.
+   - OpenCV detects the markers and applies a 4-point perspective warp (`cv2.getPerspectiveTransform` + `cv2.warpPerspective`) to flatten camera tilt and compute an exact `pixels_per_mm` scale.
+   - If no mat is present, it falls back to an uncalibrated estimate and flags the user to verify with a ruler or caliper.
+
+2. **Contour Segmentation & Shape Classification**
+   - The flattened image is smoothed with a Gaussian blur, processed with Canny edge detection and morphological closing, and filtered for the main part contour.
+   - Geometric descriptors—circularity (`4π × Area / Perimeter²`), bounding-box aspect ratio, and convex-hull solidity—classify the part into one of four repair categories (`cabinet_knob`, `cylindrical_cap`, `plastic_clip`, `simple_latch`).
+
+3. **Parametric CAD & STL/3MF Export (`backend/app/cad_generator.py`)**
+   - Dimensions (head diameter, height, base diameter, screw-hole bore, wall thickness) can be adjusted via sliders or numeric inputs while a live Three.js viewport updates in real time.
+   - On export, the backend validates geometric constraints (such as minimum wall thickness) and builds a watertight triangle mesh via revolved lathe profiles or box primitives, writing both binary `.stl` and `.3mf` files.
+
+4. **Safety Engine & Post-Print Fit Check (`backend/app/safety_engine.py`)**
+   - A conservative rule check blocks parts tied to gas stoves/regulators, mains electricity, high heat/pressure, vehicles, or medical devices.
+   - After printing, users can enter or scan the printed part's dimensions to verify it falls within tolerance (e.g., `±0.5 mm`).
+
+---
+
+## Why Use Mistri Print
+
+- **Real printable files**: Generates watertight `.stl` and `.3mf` meshes ready for any FDM slicer (Creality, Bambu Lab, Prusa).
+- **Made for local workshops**: Supports English, Hindi, and Marathi UI plus Hindi voice commands (`"Photo kheecho"`, `"Scan karo"`).
+- **Offline-friendly core**: Runs locally with FastAPI + SQLite (or PostgreSQL in Docker) and requires no paid cloud AI keys.
+- **Community 3D Library**: Workshops can browse, customize, and reuse verified repair-part templates.
+
+---
+
+## Run Locally
+
+### Prerequisites
+- Python 3.10+
+- Node.js 18+ and npm
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/mandalejayesh10-stack/mistri-print.git
+cd mistri-print
+```
+
+### 2. Start the Backend (FastAPI + OpenCV)
 ```bash
 cd backend
 python -m venv .venv
+
 # Windows:
 .\.venv\Scripts\activate
-# Linux/macOS:
+# macOS / Linux:
 # source .venv/bin/activate
 
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
-API docs available at `http://localhost:8000/docs`.
+Backend API docs: `http://localhost:8000/docs`
 
-### 2. Start the Frontend (Next.js)
+### 3. Start the Frontend (Next.js + Three.js)
+Open a second terminal:
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev -- -p 3001
 ```
-Open `http://localhost:3000` in your browser.
+Open `http://localhost:3001` in your browser and click **Continue as Ramesh Mistri (Demo)** → **SCAN A BROKEN PART** → **Load ArUco Sample Knob** to test the full pipeline.
 
----
-
-## End-to-End Demo Workflow (Broken Cabinet Knob)
-
-1. **Sign In**: Click **Continue as Ramesh Mistri (Demo)** on the login screen.
-2. **New Scan**: Navigate to **New Scan** and click **Load ArUco Sample Knob** (or upload/capture a photo on a 4-marker ArUco mat).
-3. **Computer Vision & Measurements**: OpenCV detects the 4 ArUco markers, performs perspective correction, segments the knob, and estimates dimensions in millimeters (`Head Diameter`, `Total Height`, `Base Diameter`, `Screw Hole`).
-4. **3D Studio**: Click **Generate Parametric 3D Model** to inspect the live Three.js 3D mesh, tweak sliders if needed, and click **Generate 3D Model** on the left panel to build the binary `.stl` and `.3mf` files.
-5. **Download & Print**: Click **Download STL** or **Download 3MF**, and optionally save a print profile (PETG, 0.20mm layer height, 40% infill).
-6. **Fit Verification**: Open **Fit Verify**, enter the printed part's measured dimensions, and generate a tolerance report.
-
----
-
-## Running Tests
-
+### Run Backend Tests
 ```bash
 cd backend
-.\.venv\Scripts\pytest -v
+.\.venv\Scripts\python -m pytest -v
 ```
 
----
-
-## Production Deployment (Docker Compose + PostgreSQL)
-
+### Run with Docker (PostgreSQL + Backend + Frontend)
 ```bash
 docker compose up --build -d
 ```
