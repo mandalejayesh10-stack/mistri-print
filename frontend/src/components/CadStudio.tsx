@@ -89,6 +89,8 @@ export default function CadStudio({
   // Print Prep State (Module H)
   const [printerName, setPrinterName] = useState("Creality Ender-3 V3");
   const [material, setMaterial] = useState("PETG");
+  const [filamentColor, setFilamentColor] = useState(0x3b82f6);
+  const [autoRotate, setAutoRotate] = useState(true);
   const [layerHeight, setLayerHeight] = useState(0.2);
   const [infill, setInfill] = useState(40);
   const [orientation, setOrientation] = useState("flat_base_down");
@@ -240,7 +242,45 @@ export default function CadStudio({
 
         {/* Right: Interactive 3D Viewer & Exports */}
         <div className="lg:col-span-7 space-y-4">
-          <CadViewer3D templateId={templateId} parameters={parameters} />
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#132226] border border-white/10 rounded-xl px-3.5 py-2">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-mono-tech text-slate-400">Filament:</span>
+              {[
+                { label: "Cobalt", hex: 0x3b82f6, css: "#3b82f6" },
+                { label: "Mint", hex: 0x5eff88, css: "#5eff88" },
+                { label: "Charcoal", hex: 0x475569, css: "#475569" },
+                { label: "Amber", hex: 0xf59e0b, css: "#f59e0b" },
+              ].map((sw) => (
+                <button
+                  key={sw.label}
+                  type="button"
+                  title={sw.label}
+                  onClick={() => setFilamentColor(sw.hex)}
+                  className={`w-5 h-5 rounded-full border-2 cursor-pointer transition ${
+                    filamentColor === sw.hex ? "border-white scale-110" : "border-white/20"
+                  }`}
+                  style={{ backgroundColor: sw.css }}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setAutoRotate((r) => !r)}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono-tech border cursor-pointer ${
+                autoRotate
+                  ? "bg-[#5EFF88]/15 text-[#5EFF88] border-[#5EFF88]/40"
+                  : "bg-[#0B1619] text-slate-400 border-white/15"
+              }`}
+            >
+              Auto-Spin: {autoRotate ? "ON" : "OFF"}
+            </button>
+          </div>
+          <CadViewer3D
+            templateId={templateId}
+            parameters={parameters}
+            filamentColor={filamentColor}
+            autoRotate={autoRotate}
+          />
 
           {cadResult && (
             <div className="bg-[#132226] rounded-2xl border border-[#5EFF88]/40 p-5 space-y-4">

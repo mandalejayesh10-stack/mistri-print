@@ -22,6 +22,7 @@ import { Lang, TRANSLATIONS } from "@/lib/i18n";
 import {
   API_BASE,
   CadGenerateResponse,
+  checkPartSafety,
   fetchDashboardStats,
   fetchPrintJobs,
   LibraryItem,
@@ -95,6 +96,27 @@ export default function Home() {
     screw_length: 14.0,
   });
   const [activeProjectId, setActiveProjectId] = useState<number | undefined>(undefined);
+
+  // Dashboard Safety Pre-Check widget state
+  const [safetyQuery, setSafetyQuery] = useState("Wooden Cabinet Knob");
+  const [safetyResult, setSafetyResult] = useState<{
+    allowed: boolean;
+    status: string;
+    message: string;
+  } | null>(null);
+  const [safetyLoading, setSafetyLoading] = useState(false);
+
+  const runQuickSafetyCheck = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!safetyQuery.trim()) return;
+    setSafetyLoading(true);
+    try {
+      const res = await checkPartSafety(safetyQuery, "", "");
+      setSafetyResult(res);
+    } finally {
+      setSafetyLoading(false);
+    }
+  };
 
   useGSAP(
     () => {
@@ -366,6 +388,51 @@ export default function Home() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Quick Safety Pre-Check Widget */}
+            <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-[#5EFF88]" />
+                  <h2 className="font-display font-bold text-white text-sm">
+                    Safety Engine Pre-Check
+                  </h2>
+                </div>
+                <span className="text-[11px] font-mono-tech text-slate-400">
+                  Conservative rule check before scanning
+                </span>
+              </div>
+
+              <form onSubmit={runQuickSafetyCheck} className="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="text"
+                  value={safetyQuery}
+                  onChange={(e) => setSafetyQuery(e.target.value)}
+                  placeholder="Enter part name (e.g. Wardrobe Knob, Gas Stove Knob, Medical Valve)"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm focus:outline-none focus:border-[#5EFF88]"
+                />
+                <button
+                  type="submit"
+                  disabled={safetyLoading}
+                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer shrink-0"
+                >
+                  {safetyLoading ? "Checking..." : "Check Safety"}
+                </button>
+              </form>
+
+              {safetyResult && (
+                <div
+                  className={`p-3 rounded-xl border text-xs font-medium ${
+                    safetyResult.allowed
+                      ? "bg-[#5EFF88]/10 border-[#5EFF88]/30 text-[#5EFF88]"
+                      : "bg-red-500/15 border-red-400/40 text-red-200"
+                  }`}
+                >
+                  <strong className="uppercase font-mono-tech mr-2">[{safetyResult.status}]</strong>
+                  {safetyResult.message}
+                </div>
+              )}
             </div>
 
             {/* Recent Projects */}

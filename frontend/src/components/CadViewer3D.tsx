@@ -9,12 +9,16 @@ interface CadViewer3DProps {
   templateId: string;
   parameters: Record<string, number>;
   showDimensions?: boolean;
+  filamentColor?: number;
+  autoRotate?: boolean;
 }
 
 export default function CadViewer3D({
   templateId,
   parameters,
   showDimensions = true,
+  filamentColor = 0x3b82f6,
+  autoRotate = true,
 }: CadViewer3DProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -85,6 +89,9 @@ export default function CadViewer3D({
     let animId = 0;
     const animate = () => {
       animId = requestAnimationFrame(animate);
+      if (autoRotate && partGroup) {
+        partGroup.rotation.y += 0.006;
+      }
       controls.update();
       renderer.render(scene, camera);
     };
@@ -119,7 +126,7 @@ export default function CadViewer3D({
     }
 
     const material = new THREE.MeshStandardMaterial({
-      color: 0x3b82f6,
+      color: filamentColor,
       roughness: 0.34,
       metalness: 0.16,
       wireframe,
@@ -201,7 +208,7 @@ export default function CadViewer3D({
 
       group.add(base, tongue, handle);
     }
-  }, [templateId, parameters, wireframe]);
+  }, [templateId, parameters, wireframe, filamentColor]);
 
   return (
     <div className="relative rounded-2xl border border-white/12 bg-[#091316] overflow-hidden">
