@@ -1,5 +1,5 @@
 {
-  "name": "Mistri Print",
+  "name": "Mistri Print — AI Repair-Part Scanner & 3D CAD Studio",
   "description": "Mobile-first AI reverse engineering, calibrated dimension estimation, parametric CAD generation, and 3D printing assistant for local repair workers.",
   "requestFramePermissions": [
     "camera",
