@@ -208,7 +208,7 @@ export default function CadViewer3D({
       <div ref={mountRef} className="w-full h-[320px] sm:h-[380px] cursor-grab active:cursor-grabbing" />
 
       {/* Top-left View Controls */}
-      <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+      <div className="absolute top-3 left-3 pr-12 flex flex-wrap gap-1.5">
         {(["iso", "top", "front", "side"] as const).map((v) => (
           <button
             key={v}
@@ -235,7 +235,7 @@ export default function CadViewer3D({
 
       {/* Bottom-left Dimension Overlay */}
       {showDimensions && (
-        <div className="absolute bottom-3 left-3 bg-[#071012]/90 text-white px-3 py-2 rounded-xl text-xs font-mono-tech space-y-0.5 border border-white/10 backdrop-blur-xs">
+        <div className="hidden sm:block absolute bottom-3 left-3 bg-[#071012]/90 text-white px-3 py-2 rounded-xl text-xs font-mono-tech space-y-0.5 border border-white/10 backdrop-blur-xs">
           <div className="text-[#5EFF88] font-semibold uppercase tracking-wide flex items-center gap-1.5">
             <Maximize2 className="w-3 h-3" /> Live CAD Dimensions (mm)
           </div>

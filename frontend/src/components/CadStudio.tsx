@@ -293,14 +293,14 @@ export default function CadStudio({
 
           {/* Module H: 3D Printing Integration */}
           <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
               <div className="flex items-center gap-2">
-                <Printer className="w-5 h-5 text-blue-400" />
+                <Printer className="w-5 h-5 text-blue-400 shrink-0" />
                 <h3 className="font-display font-bold text-white text-sm">
                   3D Print Preparation Profile
                 </h3>
               </div>
-              <span className="text-[11px] font-mono-tech text-slate-400">
+              <span className="text-[11px] font-mono-tech text-slate-400 whitespace-nowrap">
                 File Export + Wi-Fi Bridge Ready
               </span>
             </div>

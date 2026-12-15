@@ -102,20 +102,23 @@ export default function LandingHero({
           stagger: 0.25,
         });
 
-        // ScrollTrigger workflow cards
-        gsap.from(".workflow-card", {
-          y: 34,
-          opacity: 0,
-          scale: 0.96,
-          duration: 0.65,
-          stagger: 0.12,
-          ease: "back.out(1.4)",
-          scrollTrigger: {
-            trigger: ".workflow-section",
-            start: "top 82%",
-            once: true,
-          },
-        });
+        // ScrollTrigger workflow cards (keep opacity visible so no card ever looks dimmed)
+        gsap.fromTo(
+          ".workflow-card",
+          { y: 24, scale: 0.97 },
+          {
+            y: 0,
+            scale: 1,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: "back.out(1.4)",
+            scrollTrigger: {
+              trigger: ".workflow-section",
+              start: "top 92%",
+              once: true,
+            },
+          }
+        );
       });
     },
     { scope: containerRef }
@@ -364,7 +367,7 @@ export default function LandingHero({
                 Sign in with your workshop phone number & 4-digit PIN
               </p>
             </div>
-            <span className="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-[#5EFF88]/10 text-[#5EFF88] border border-[#5EFF88]/30">
+            <span className="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-[#5EFF88]/10 text-[#5EFF88] border border-[#5EFF88]/30 whitespace-nowrap shrink-0">
               OFFLINE-FIRST
             </span>
           </div>

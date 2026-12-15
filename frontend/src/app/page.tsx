@@ -527,18 +527,18 @@ export default function Home() {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B1619]/95 backdrop-blur-md border-t border-white/10 flex justify-around py-1.5 px-1">
-        {navItems.slice(0, 5).map((item) => (
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B1619]/95 backdrop-blur-md border-t border-white/10 flex items-center justify-between overflow-x-auto py-1.5 px-2 gap-1">
+        {navItems.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setActiveTab(item.id)}
-            className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold ${
+            className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold shrink-0 ${
               activeTab === item.id ? "text-[#5EFF88]" : "text-slate-400"
             }`}
           >
             {item.icon}
-            <span>{item.label}</span>
+            <span className="whitespace-nowrap">{item.label}</span>
           </button>
         ))}
       </nav>
