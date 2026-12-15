@@ -261,12 +261,12 @@ export default function Home() {
   ];
 
   return (
-    <div ref={mainRef} className="min-h-screen bg-[#0B1619] text-slate-100 bg-blueprint-grid pb-20 md:pb-10">
-      {/* Top Dark Studio Header */}
-      <header className="sticky top-0 z-30 bg-[#0B1619]/90 backdrop-blur-md border-b border-white/10">
+    <div ref={mainRef} className="min-h-screen bg-[#F8FAFC] text-[#0F294D] bg-blueprint-grid pb-20 md:pb-10">
+      {/* Top Royal Blue & White Header */}
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-[#1D4ED8]/20">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white p-0.5 border-2 border-[#5EFF88] flex items-center justify-center overflow-hidden comic-shadow">
+            <div className="w-10 h-10 rounded-xl bg-white p-0.5 border-2 border-[#1D4ED8] flex items-center justify-center overflow-hidden comic-shadow">
               <img
                 src="/mascot-mistri.png"
                 alt="Mistri Print Logo"
@@ -274,8 +274,8 @@ export default function Home() {
               />
             </div>
             <div>
-              <div className="font-display font-bold text-white leading-tight">{t.appName}</div>
-              <div className="text-[11px] font-mono-tech text-[#5EFF88] hidden sm:block">
+              <div className="font-display font-bold text-[#0F294D] leading-tight">{t.appName}</div>
+              <div className="text-[11px] font-mono-tech text-[#DC2626] font-bold hidden sm:block">
                 {user.workshop_name}
               </div>
             </div>
@@ -288,10 +288,10 @@ export default function Home() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                   activeTab === item.id
-                    ? "bg-[#5EFF88] text-[#0B1619] font-bold"
-                    : "text-slate-300 hover:bg-white/5 hover:text-white"
+                    ? "bg-[#1D4ED8] text-white"
+                    : "text-[#0F294D] hover:bg-blue-50"
                 }`}
               >
                 {item.icon}
@@ -304,7 +304,7 @@ export default function Home() {
             <select
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
-              className="px-2.5 py-1.5 rounded-lg border border-white/15 bg-[#132226] text-xs font-semibold text-white"
+              className="px-2.5 py-1.5 rounded-lg border-2 border-[#1D4ED8]/25 bg-white text-xs font-bold text-[#0F294D]"
             >
               <option value="en">EN</option>
               <option value="hi">HI</option>
@@ -314,7 +314,7 @@ export default function Home() {
               type="button"
               onClick={() => setUser(null)}
               title="Sign Out"
-              className="p-2 rounded-lg border border-white/15 bg-[#132226] text-slate-300 hover:text-white hover:border-white/30 cursor-pointer"
+              className="p-2 rounded-lg border-2 border-red-200 bg-red-50 text-[#DC2626] hover:bg-red-100 cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -327,9 +327,9 @@ export default function Home() {
         {activeTab === "dashboard" && (
           <div className="space-y-6">
             {/* Hero Action Banner with HelloMistri Mascot */}
-            <div className="bg-gradient-to-br from-[#132226] to-[#0D1A1E] border border-white/12 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="bg-[#0F294D] border-4 border-[#1D4ED8] rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
               <div className="flex items-center gap-5">
-                <div className="hidden sm:block w-20 h-20 rounded-full bg-white p-1 border-2 border-[#5EFF88] shrink-0 comic-shadow">
+                <div className="hidden sm:block w-20 h-20 rounded-full bg-white p-1 border-4 border-[#FACC15] shrink-0 comic-shadow">
                   <img
                     src="/mascot-mistri.png"
                     alt="HelloMistri Mascot"
@@ -337,13 +337,13 @@ export default function Home() {
                   />
                 </div>
                 <div className="space-y-2 max-w-xl">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono-tech font-semibold bg-[#5EFF88]/10 text-[#5EFF88] px-3 py-1 rounded-full border border-[#5EFF88]/30">
-                    <ShieldCheck className="w-3.5 h-3.5" /> SAFETY-CHECKED PARAMETRIC CAD
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono-tech font-bold bg-[#FACC15] text-[#0F294D] px-3 py-1 rounded-full">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#DC2626]" /> SAFETY-CHECKED PARAMETRIC CAD
                   </span>
                   <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
                     {t.tagline}
                   </h1>
-                  <p className="text-sm text-slate-300">
+                  <p className="text-sm text-blue-100">
                     Capture a broken cabinet knob, clip, cap, or latch on an ArUco mat — get millimeter dimensions and a printable STL/3MF file in minutes.
                   </p>
                 </div>
@@ -353,17 +353,17 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("scanner")}
-                  className="min-h-12 px-6 py-3.5 rounded-xl bg-[#5EFF88] hover:bg-[#4ae874] text-[#0B1619] font-display font-bold text-sm flex items-center justify-center gap-2 comic-shadow-mint cursor-pointer"
+                  className="min-h-12 px-6 py-3.5 rounded-xl bg-[#FACC15] hover:bg-[#eab308] text-[#0F294D] border-2 border-white font-display font-bold text-sm flex items-center justify-center gap-2 comic-shadow-mint cursor-pointer"
                 >
-                  <Camera className="w-5 h-5" />
+                  <Camera className="w-5 h-5 text-[#DC2626]" />
                   {t.ctaScan}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("library")}
-                  className="min-h-12 px-5 py-3.5 rounded-xl bg-[#0B1619] hover:bg-[#172a2f] text-white font-display font-bold text-sm flex items-center justify-center gap-2 border border-white/15 cursor-pointer"
+                  className="min-h-12 px-5 py-3.5 rounded-xl bg-[#DC2626] hover:bg-[#b91c1c] text-white font-display font-bold text-sm flex items-center justify-center gap-2 border-2 border-white/80 cursor-pointer"
                 >
-                  <Library className="w-5 h-5 text-[#5EFF88]" />
+                  <Library className="w-5 h-5" />
                   {t.ctaLibrary}
                 </button>
               </div>
@@ -372,22 +372,22 @@ export default function Home() {
             {/* 4 KPI Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { label: t.totalScans, value: stats?.total_scans ?? 0, icon: <Camera className="w-5 h-5 text-[#5EFF88]" /> },
-                { label: t.generatedDesigns, value: stats?.generated_designs ?? 0, icon: <Box className="w-5 h-5 text-blue-400" /> },
-                { label: t.verifiedParts, value: stats?.verified_parts ?? 0, icon: <CheckCircle2 className="w-5 h-5 text-emerald-400" /> },
-                { label: t.savedDesigns, value: stats?.saved_designs ?? 4, icon: <FolderKanban className="w-5 h-5 text-slate-300" /> },
+                { label: t.totalScans, value: stats?.total_scans ?? 0, icon: <Camera className="w-5 h-5 text-[#1D4ED8]" /> },
+                { label: t.generatedDesigns, value: stats?.generated_designs ?? 0, icon: <Box className="w-5 h-5 text-[#DC2626]" /> },
+                { label: t.verifiedParts, value: stats?.verified_parts ?? 0, icon: <CheckCircle2 className="w-5 h-5 text-[#1D4ED8]" /> },
+                { label: t.savedDesigns, value: stats?.saved_designs ?? 4, icon: <FolderKanban className="w-5 h-5 text-[#0F294D]" /> },
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="bg-[#132226] rounded-2xl border border-white/10 p-4 sm:p-5 flex items-center justify-between"
+                  className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-4 sm:p-5 flex items-center justify-between comic-shadow"
                 >
                   <div>
-                    <div className="text-xs font-semibold text-slate-400">{card.label}</div>
-                    <div className="font-mono-tech text-2xl font-bold text-white mt-1">
+                    <div className="text-xs font-bold text-slate-500">{card.label}</div>
+                    <div className="font-mono-tech text-2xl font-bold text-[#0F294D] mt-1">
                       {card.value}
                     </div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#0B1619] border border-white/10">
+                  <div className="p-2.5 rounded-xl bg-[#FACC15]/25 border border-[#FACC15]">
                     {card.icon}
                   </div>
                 </div>
@@ -395,15 +395,15 @@ export default function Home() {
             </div>
 
             {/* Quick Safety Pre-Check Widget */}
-            <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-3">
+            <div className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-5 space-y-3 comic-shadow">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-[#5EFF88]" />
-                  <h2 className="font-display font-bold text-white text-sm">
+                  <ShieldCheck className="w-5 h-5 text-[#DC2626]" />
+                  <h2 className="font-display font-bold text-[#0F294D] text-sm">
                     Safety Engine Pre-Check
                   </h2>
                 </div>
-                <span className="text-[11px] font-mono-tech text-slate-400">
+                <span className="text-[11px] font-mono-tech text-slate-500">
                   Conservative rule check before scanning
                 </span>
               </div>
@@ -414,12 +414,12 @@ export default function Home() {
                   value={safetyQuery}
                   onChange={(e) => setSafetyQuery(e.target.value)}
                   placeholder="Enter part name (e.g. Wardrobe Knob, Gas Stove Knob, Medical Valve)"
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm focus:outline-none focus:border-[#5EFF88]"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm focus:outline-none focus:border-[#1D4ED8]"
                 />
                 <button
                   type="submit"
                   disabled={safetyLoading}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer shrink-0"
+                  className="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold cursor-pointer shrink-0"
                 >
                   {safetyLoading ? "Checking..." : "Check Safety"}
                 </button>
@@ -427,10 +427,10 @@ export default function Home() {
 
               {safetyResult && (
                 <div
-                  className={`p-3 rounded-xl border text-xs font-medium ${
+                  className={`p-3 rounded-xl border-2 text-xs font-semibold ${
                     safetyResult.allowed
-                      ? "bg-[#5EFF88]/10 border-[#5EFF88]/30 text-[#5EFF88]"
-                      : "bg-red-500/15 border-red-400/40 text-red-200"
+                      ? "bg-blue-50 border-[#1D4ED8]/40 text-[#0F294D]"
+                      : "bg-red-50 border-[#DC2626] text-[#DC2626]"
                   }`}
                 >
                   <strong className="uppercase font-mono-tech mr-2">[{safetyResult.status}]</strong>
@@ -440,31 +440,31 @@ export default function Home() {
             </div>
 
             {/* Recent Projects */}
-            <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
+            <div className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-5 space-y-4 comic-shadow">
               <div className="flex items-center justify-between">
-                <h2 className="font-display font-bold text-white">{t.recentProjects}</h2>
+                <h2 className="font-display font-bold text-[#0F294D]">{t.recentProjects}</h2>
                 <button
                   type="button"
                   onClick={() => setActiveTab("cad")}
-                  className="text-xs font-mono-tech font-bold text-[#5EFF88] hover:underline cursor-pointer"
+                  className="text-xs font-mono-tech font-bold text-[#1D4ED8] hover:underline cursor-pointer"
                 >
                   Open 3D Studio →
                 </button>
               </div>
               {stats?.recent_projects && stats.recent_projects.length > 0 ? (
-                <div className="divide-y divide-white/10">
+                <div className="divide-y divide-slate-200">
                   {stats.recent_projects.map((p) => (
                     <div key={p.id} className="py-3 flex items-center justify-between gap-3 text-sm">
                       <div>
-                        <div className="font-semibold text-white">{p.title}</div>
-                        <div className="text-xs font-mono-tech text-slate-400 capitalize">
+                        <div className="font-bold text-[#0F294D]">{p.title}</div>
+                        <div className="text-xs font-mono-tech text-slate-500 capitalize">
                           {p.category.replace(/_/g, " ")} • {p.status}
                         </div>
                       </div>
                       {p.stl_filename && (
                         <a
                           href={`${API_BASE}/api/cad/download/${p.stl_filename}`}
-                          className="px-3 py-1.5 rounded-lg bg-[#0B1619] hover:border-[#5EFF88]/50 border border-white/15 text-xs font-bold text-[#5EFF88]"
+                          className="px-3 py-1.5 rounded-lg bg-[#FACC15] hover:bg-[#eab308] border border-[#0F294D] text-xs font-bold text-[#0F294D]"
                         >
                           Download STL
                         </a>
@@ -473,8 +473,8 @@ export default function Home() {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-slate-400">
-                  No scans yet. Click <strong className="text-white">{t.ctaScan}</strong> to scan your first broken part or load the ArUco sample knob.
+                <p className="text-sm text-slate-500">
+                  No scans yet. Click <strong className="text-[#0F294D]">{t.ctaScan}</strong> to scan your first broken part or load the ArUco sample knob.
                 </p>
               )}
             </div>
@@ -508,19 +508,19 @@ export default function Home() {
         )}
 
         {activeTab === "history" && (
-          <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
+          <div className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-5 space-y-4 comic-shadow">
             <div className="flex items-center gap-2">
-              <Printer className="w-5 h-5 text-[#5EFF88]" />
-              <h2 className="font-display text-lg font-bold text-white">Print Job History</h2>
+              <Printer className="w-5 h-5 text-[#1D4ED8]" />
+              <h2 className="font-display text-lg font-bold text-[#0F294D]">Print Job History</h2>
             </div>
             {printJobs.length === 0 ? (
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-slate-500">
                 No print profiles saved yet. Generate a 3D model in 3D Studio and save a print job.
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-[#0B1619] text-slate-300">
+                  <thead className="bg-[#0F294D] text-white">
                     <tr>
                       <th className="px-3 py-2.5">Part</th>
                       <th className="px-3 py-2.5">Printer</th>
@@ -530,10 +530,10 @@ export default function Home() {
                       <th className="px-3 py-2.5">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-slate-200">
                     {printJobs.map((j) => (
-                      <tr key={j.id} className="text-slate-200">
-                        <td className="px-3 py-2.5 font-semibold text-white">{j.part_title}</td>
+                      <tr key={j.id} className="text-[#0F294D]">
+                        <td className="px-3 py-2.5 font-bold">{j.part_title}</td>
                         <td className="px-3 py-2.5">{j.printer_name}</td>
                         <td className="px-3 py-2.5 font-mono-tech">{j.material}</td>
                         <td className="px-3 py-2.5 font-mono-tech">
@@ -543,7 +543,7 @@ export default function Home() {
                           {j.estimated_minutes}m • {j.estimated_grams}g
                         </td>
                         <td className="px-3 py-2.5">
-                          <span className="px-2 py-0.5 rounded-full bg-[#5EFF88]/15 text-[#5EFF88] font-semibold">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FACC15] text-[#0F294D] font-bold">
                             {j.status}
                           </span>
                         </td>
@@ -557,27 +557,27 @@ export default function Home() {
         )}
 
         {activeTab === "settings" && (
-          <div className="bg-[#132226] rounded-2xl border border-white/10 p-6 space-y-5 max-w-2xl">
+          <div className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-6 space-y-5 max-w-2xl comic-shadow">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-[#5EFF88]/15 text-[#5EFF88] border border-[#5EFF88]/30 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center">
                 <User className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="font-display text-lg font-bold text-white">{user.name}</h2>
-                <p className="text-xs font-mono-tech text-slate-400">
+                <h2 className="font-display text-lg font-bold text-[#0F294D]">{user.name}</h2>
+                <p className="text-xs font-mono-tech text-slate-500">
                   {user.workshop_name} • {user.city} • +91 {user.phone}
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2 pt-3 border-t border-white/10">
-              <label className="block text-xs font-semibold text-slate-300">
+            <div className="space-y-2 pt-3 border-t border-slate-200">
+              <label className="block text-xs font-bold text-[#0F294D]">
                 Interface Language (English / हिंदी / मराठी)
               </label>
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value as Lang)}
-                className="w-full sm:w-64 px-3 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm"
+                className="w-full sm:w-64 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm font-semibold"
               >
                 <option value="en">English</option>
                 <option value="hi">हिंदी (Hindi)</option>
@@ -585,8 +585,8 @@ export default function Home() {
               </select>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#0B1619] border border-white/10 text-xs text-slate-300 space-y-1">
-              <div className="font-bold text-[#5EFF88] font-mono-tech">
+            <div className="p-4 rounded-xl bg-blue-50 border border-[#1D4ED8]/25 text-xs text-[#0F294D] space-y-1">
+              <div className="font-bold text-[#1D4ED8] font-mono-tech">
                 ArUco Calibration Mat Spec
               </div>
               <p>
@@ -598,14 +598,14 @@ export default function Home() {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B1619]/95 backdrop-blur-md border-t border-white/10 flex items-center justify-between overflow-x-auto py-1.5 px-2 gap-1">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-[#1D4ED8]/20 flex items-center justify-between overflow-x-auto py-1.5 px-2 gap-1">
         {navItems.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setActiveTab(item.id)}
-            className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold shrink-0 ${
-              activeTab === item.id ? "text-[#5EFF88]" : "text-slate-400"
+            className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 ${
+              activeTab === item.id ? "text-[#1D4ED8] bg-blue-50" : "text-slate-500"
             }`}
           >
             {item.icon}

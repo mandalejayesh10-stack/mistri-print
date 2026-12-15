@@ -46,7 +46,7 @@ export default function CadViewer3D({
     const height = container.clientHeight || 340;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x091316);
+    scene.background = new THREE.Color(0x0f294d);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.5, 1000);
     camera.position.set(55, 48, 55);
@@ -74,12 +74,12 @@ export default function CadViewer3D({
     keyLight.castShadow = true;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x5eff88, 0.5);
+    const rimLight = new THREE.DirectionalLight(0xfacc15, 0.55);
     rimLight.position.set(-50, 30, -40);
     scene.add(rimLight);
 
     // Calibrated printer bed grid (140mm x 140mm)
-    const grid = new THREE.GridHelper(140, 14, 0x2dd4bf, 0x1e3a40);
+    const grid = new THREE.GridHelper(140, 14, 0xfacc15, 0x1d4ed8);
     scene.add(grid);
 
     const partGroup = new THREE.Group();
@@ -211,7 +211,7 @@ export default function CadViewer3D({
   }, [templateId, parameters, wireframe, filamentColor]);
 
   return (
-    <div className="relative rounded-2xl border border-white/12 bg-[#091316] overflow-hidden">
+    <div className="relative rounded-2xl border-2 border-[#0F294D] bg-[#0F294D] overflow-hidden">
       <div ref={mountRef} className="w-full h-[320px] sm:h-[380px] cursor-grab active:cursor-grabbing" />
 
       {/* Top-left View Controls */}
@@ -231,7 +231,7 @@ export default function CadViewer3D({
           onClick={() => setWireframe((w) => !w)}
           className={`px-2.5 py-1 text-xs font-mono-tech font-semibold rounded-md border flex items-center gap-1 cursor-pointer ${
             wireframe
-              ? "bg-[#5EFF88] text-[#0B1619] border-[#5EFF88]"
+              ? "bg-[#FACC15] text-[#0F294D] border-[#FACC15]"
               : "bg-[#132226]/90 text-slate-200 border-white/15"
           }`}
         >

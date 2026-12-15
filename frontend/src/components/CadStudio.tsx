@@ -89,7 +89,7 @@ export default function CadStudio({
   // Print Prep State (Module H)
   const [printerName, setPrinterName] = useState("Creality Ender-3 V3");
   const [material, setMaterial] = useState("PETG");
-  const [filamentColor, setFilamentColor] = useState(0x3b82f6);
+  const [filamentColor, setFilamentColor] = useState(0x1d4ed8);
   const [autoRotate, setAutoRotate] = useState(true);
   const [layerHeight, setLayerHeight] = useState(0.2);
   const [infill, setInfill] = useState(40);
@@ -150,24 +150,24 @@ export default function CadStudio({
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Parametric Controls */}
-        <div className="lg:col-span-5 bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
+        <div className="lg:col-span-5 bg-white rounded-2xl border-2 border-[#0F294D]/15 p-5 space-y-4 comic-shadow">
           <div className="flex items-center gap-2">
-            <Sliders className="w-5 h-5 text-[#5EFF88]" />
-            <h2 className="font-display text-lg font-bold text-white">Parametric CAD Studio</h2>
+            <Sliders className="w-5 h-5 text-[#1D4ED8]" />
+            <h2 className="font-display text-lg font-bold text-[#0F294D]">Parametric CAD Studio</h2>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Part Title</label>
+            <label className="block text-xs font-bold text-[#0F294D] mb-1">Part Title</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm font-medium focus:outline-none focus:border-[#5EFF88]"
+              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm font-semibold focus:outline-none focus:border-[#1D4ED8]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-xs font-bold text-[#0F294D] mb-1.5">
               Parametric Template
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -176,10 +176,10 @@ export default function CadStudio({
                   key={id}
                   type="button"
                   onClick={() => handleTemplateSwitch(id)}
-                  className={`px-3 py-2.5 rounded-xl text-xs font-semibold border text-left transition cursor-pointer ${
+                  className={`px-3 py-2.5 rounded-xl text-xs font-bold border-2 text-left transition cursor-pointer ${
                     templateId === id
-                      ? "bg-[#5EFF88] text-[#0B1619] border-[#5EFF88] font-bold"
-                      : "bg-[#0B1619] text-slate-300 border-white/10 hover:border-white/25"
+                      ? "bg-[#1D4ED8] text-white border-[#1D4ED8]"
+                      : "bg-slate-50 text-[#0F294D] border-slate-200 hover:border-[#1D4ED8]"
                   }`}
                 >
                   {info.label}
@@ -188,17 +188,17 @@ export default function CadStudio({
             </div>
           </div>
 
-          <div className="space-y-3 pt-2 border-t border-white/10">
-            <div className="text-xs font-mono-tech font-semibold text-slate-400 uppercase tracking-wide">
+          <div className="space-y-3 pt-2 border-t border-slate-200">
+            <div className="text-xs font-mono-tech font-bold text-slate-500 uppercase tracking-wide">
               Dimensions (millimeters)
             </div>
             {Object.entries(parameters).map(([key, val]) => (
               <div key={key} className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="font-semibold text-slate-200 capitalize">
+                  <span className="font-bold text-[#0F294D] capitalize">
                     {key.replace(/_/g, " ")}
                   </span>
-                  <span className="font-mono-tech font-bold text-[#5EFF88]">{val} mm</span>
+                  <span className="font-mono-tech font-bold text-[#1D4ED8]">{val} mm</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <input
@@ -208,14 +208,14 @@ export default function CadStudio({
                     step="0.2"
                     value={val}
                     onChange={(e) => handleParamChange(key, parseFloat(e.target.value))}
-                    className="w-full accent-[#5EFF88]"
+                    className="w-full accent-[#1D4ED8]"
                   />
                   <input
                     type="number"
                     step="0.1"
                     value={val}
                     onChange={(e) => handleParamChange(key, parseFloat(e.target.value))}
-                    className="w-20 px-2 py-1.5 rounded-lg border border-white/15 bg-[#0B1619] text-white text-right font-mono-tech text-xs font-bold"
+                    className="w-20 px-2 py-1.5 rounded-lg border-2 border-slate-200 bg-white text-[#0F294D] text-right font-mono-tech text-xs font-bold"
                   />
                 </div>
               </div>
@@ -226,15 +226,15 @@ export default function CadStudio({
             type="button"
             onClick={handleGenerate}
             disabled={generating}
-            className="w-full min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#5EFF88] hover:bg-[#4ae874] text-[#0B1619] font-display font-bold text-sm comic-shadow-mint cursor-pointer transition"
+            className="w-full min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#FACC15] hover:bg-[#eab308] text-[#0F294D] border-2 border-[#0F294D] font-display font-bold text-sm comic-shadow-mint cursor-pointer transition"
           >
-            {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Box className="w-4 h-4" />}
+            {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Box className="w-4 h-4 text-[#DC2626]" />}
             {generating ? "Building Watertight STL & 3MF..." : t.generate3d}
           </button>
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-400/40 text-red-200 text-xs font-medium flex items-start gap-2">
-              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+            <div className="p-3.5 rounded-xl bg-red-50 border-2 border-[#DC2626] text-[#DC2626] text-xs font-semibold flex items-start gap-2">
+              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
@@ -242,14 +242,14 @@ export default function CadStudio({
 
         {/* Right: Interactive 3D Viewer & Exports */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#132226] border border-white/10 rounded-xl px-3.5 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-white border-2 border-[#0F294D]/15 rounded-xl px-3.5 py-2">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono-tech text-slate-400">Filament:</span>
+              <span className="text-[11px] font-mono-tech font-bold text-slate-500">Filament:</span>
               {[
-                { label: "Cobalt", hex: 0x3b82f6, css: "#3b82f6" },
-                { label: "Mint", hex: 0x5eff88, css: "#5eff88" },
-                { label: "Charcoal", hex: 0x475569, css: "#475569" },
-                { label: "Amber", hex: 0xf59e0b, css: "#f59e0b" },
+                { label: "Blue", hex: 0x1d4ed8, css: "#1d4ed8" },
+                { label: "Yellow", hex: 0xfacc15, css: "#facc15" },
+                { label: "Red", hex: 0xdc2626, css: "#dc2626" },
+                { label: "White", hex: 0xf8fafc, css: "#f8fafc" },
               ].map((sw) => (
                 <button
                   key={sw.label}
@@ -257,7 +257,7 @@ export default function CadStudio({
                   title={sw.label}
                   onClick={() => setFilamentColor(sw.hex)}
                   className={`w-5 h-5 rounded-full border-2 cursor-pointer transition ${
-                    filamentColor === sw.hex ? "border-white scale-110" : "border-white/20"
+                    filamentColor === sw.hex ? "border-[#0F294D] scale-115" : "border-slate-300"
                   }`}
                   style={{ backgroundColor: sw.css }}
                 />
@@ -266,10 +266,10 @@ export default function CadStudio({
             <button
               type="button"
               onClick={() => setAutoRotate((r) => !r)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono-tech border cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono-tech font-bold border cursor-pointer ${
                 autoRotate
-                  ? "bg-[#5EFF88]/15 text-[#5EFF88] border-[#5EFF88]/40"
-                  : "bg-[#0B1619] text-slate-400 border-white/15"
+                  ? "bg-[#1D4ED8] text-white border-[#1D4ED8]"
+                  : "bg-slate-100 text-slate-600 border-slate-300"
               }`}
             >
               Auto-Spin: {autoRotate ? "ON" : "OFF"}
@@ -283,21 +283,21 @@ export default function CadStudio({
           />
 
           {cadResult && (
-            <div className="bg-[#132226] rounded-2xl border border-[#5EFF88]/40 p-5 space-y-4">
+            <div className="bg-white rounded-2xl border-2 border-[#1D4ED8] p-5 space-y-4 comic-shadow">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[#5EFF88] font-bold text-sm">
+                <div className="flex items-center gap-2 text-[#1D4ED8] font-bold text-sm">
                   <CheckCircle2 className="w-5 h-5" />
                   CAD Mesh Ready ({cadResult.triangle_count.toLocaleString()} triangles •{" "}
                   {cadResult.estimated_volume_cm3} cm³)
                 </div>
-                <span className="text-xs font-mono-tech bg-[#0B1619] px-2.5 py-1 rounded-md text-slate-200 border border-white/10">
+                <span className="text-xs font-mono-tech bg-blue-50 px-2.5 py-1 rounded-md text-[#0F294D] border border-blue-200">
                   {cadResult.bounding_box_mm.x_mm} × {cadResult.bounding_box_mm.y_mm} ×{" "}
                   {cadResult.bounding_box_mm.z_mm} mm
                 </span>
               </div>
 
               {cadResult.validation_warnings.length > 0 && (
-                <div className="text-xs text-amber-200 bg-amber-500/15 border border-amber-400/30 p-2.5 rounded-lg">
+                <div className="text-xs text-amber-900 bg-amber-50 border border-amber-300 p-2.5 rounded-lg">
                   {cadResult.validation_warnings.join(" ")}
                 </div>
               )}
@@ -306,15 +306,15 @@ export default function CadStudio({
                 <a
                   href={`${API_BASE}${cadResult.stl_url}`}
                   download={cadResult.stl_filename}
-                  className="min-h-11 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B1619] hover:bg-[#172a2f] border border-white/15 text-white text-sm font-bold"
+                  className="min-h-11 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F294D] hover:bg-[#1e3a8a] text-white text-sm font-bold"
                 >
-                  <Download className="w-4 h-4 text-[#5EFF88]" />
+                  <Download className="w-4 h-4 text-[#FACC15]" />
                   {t.downloadStl}
                 </a>
                 <a
                   href={`${API_BASE}${cadResult.threemf_url}`}
                   download={cadResult.threemf_filename}
-                  className="min-h-11 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold"
+                  className="min-h-11 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#b91c1c] text-white text-sm font-bold"
                 >
                   <Download className="w-4 h-4" />
                   {t.download3mf}
@@ -322,7 +322,7 @@ export default function CadStudio({
                 <button
                   type="button"
                   onClick={onGoToVerify}
-                  className="min-h-11 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#5EFF88] hover:bg-[#4ae874] text-[#0B1619] text-sm font-bold cursor-pointer"
+                  className="min-h-11 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FACC15] hover:bg-[#eab308] text-[#0F294D] border-2 border-[#0F294D] text-sm font-bold cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   {t.verifyFit}
@@ -332,26 +332,26 @@ export default function CadStudio({
           )}
 
           {/* Module H: 3D Printing Integration */}
-          <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
+          <div className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-5 space-y-4 comic-shadow">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
               <div className="flex items-center gap-2">
-                <Printer className="w-5 h-5 text-blue-400 shrink-0" />
-                <h3 className="font-display font-bold text-white text-sm">
+                <Printer className="w-5 h-5 text-[#1D4ED8] shrink-0" />
+                <h3 className="font-display font-bold text-[#0F294D] text-sm">
                   3D Print Preparation Profile
                 </h3>
               </div>
-              <span className="text-[11px] font-mono-tech text-slate-400 whitespace-nowrap">
+              <span className="text-[11px] font-mono-tech text-slate-500 whitespace-nowrap">
                 File Export + Wi-Fi Bridge Ready
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div>
-                <label className="block font-semibold text-slate-300 mb-1">Printer</label>
+                <label className="block font-bold text-[#0F294D] mb-1">Printer</label>
                 <select
                   value={printerName}
                   onChange={(e) => setPrinterName(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-white/15 bg-[#0B1619] text-white"
+                  className="w-full px-2.5 py-2 rounded-lg border-2 border-slate-200 bg-white text-[#0F294D]"
                 >
                   <option>Creality Ender-3 V3</option>
                   <option>Bambu Lab A1 Mini</option>
@@ -360,11 +360,11 @@ export default function CadStudio({
                 </select>
               </div>
               <div>
-                <label className="block font-semibold text-slate-300 mb-1">Material</label>
+                <label className="block font-bold text-[#0F294D] mb-1">Material</label>
                 <select
                   value={material}
                   onChange={(e) => setMaterial(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-white/15 bg-[#0B1619] text-white"
+                  className="w-full px-2.5 py-2 rounded-lg border-2 border-slate-200 bg-white text-[#0F294D]"
                 >
                   <option value="PETG">PETG (Recommended)</option>
                   <option value="PLA+">PLA+ (Indoor)</option>
@@ -373,11 +373,11 @@ export default function CadStudio({
                 </select>
               </div>
               <div>
-                <label className="block font-semibold text-slate-300 mb-1">Layer Height</label>
+                <label className="block font-bold text-[#0F294D] mb-1">Layer Height</label>
                 <select
                   value={layerHeight}
                   onChange={(e) => setLayerHeight(parseFloat(e.target.value))}
-                  className="w-full px-2.5 py-2 rounded-lg border border-white/15 bg-[#0B1619] text-white"
+                  className="w-full px-2.5 py-2 rounded-lg border-2 border-slate-200 bg-white text-[#0F294D]"
                 >
                   <option value={0.12}>0.12 mm (Fine)</option>
                   <option value={0.2}>0.20 mm (Standard)</option>
@@ -385,7 +385,7 @@ export default function CadStudio({
                 </select>
               </div>
               <div>
-                <label className="block font-semibold text-slate-300 mb-1">Infill ({infill}%)</label>
+                <label className="block font-bold text-[#0F294D] mb-1">Infill ({infill}%)</label>
                 <input
                   type="range"
                   min={20}
@@ -393,7 +393,7 @@ export default function CadStudio({
                   step={10}
                   value={infill}
                   onChange={(e) => setInfill(parseInt(e.target.value, 10))}
-                  className="w-full mt-2 accent-[#5EFF88]"
+                  className="w-full mt-2 accent-[#1D4ED8]"
                 />
               </div>
             </div>
@@ -402,7 +402,7 @@ export default function CadStudio({
               <select
                 value={orientation}
                 onChange={(e) => setOrientation(e.target.value)}
-                className="px-3 py-2 rounded-lg border border-white/15 bg-[#0B1619] text-slate-200 text-xs"
+                className="px-3 py-2 rounded-lg border-2 border-slate-200 bg-white text-[#0F294D] text-xs font-semibold"
               >
                 <option value="flat_base_down">Orientation: Flat Base Down (Strongest)</option>
                 <option value="side_45_deg">Orientation: 45° Angled (Layer Shear Relief)</option>
@@ -410,19 +410,19 @@ export default function CadStudio({
               <button
                 type="button"
                 onClick={handleSavePrintProfile}
-                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold cursor-pointer"
               >
                 Save Print Job & Estimate Time
               </button>
             </div>
 
             {printSaved && (
-              <div className="p-3 rounded-xl bg-[#5EFF88]/10 border border-[#5EFF88]/30 text-xs text-slate-200 flex flex-wrap justify-between gap-2">
+              <div className="p-3 rounded-xl bg-blue-50 border border-[#1D4ED8]/30 text-xs text-[#0F294D] flex flex-wrap justify-between gap-2">
                 <span>
-                  <strong className="text-[#5EFF88]">Estimated Print:</strong> ~
+                  <strong className="text-[#1D4ED8]">Estimated Print:</strong> ~
                   {printSaved.estimated_minutes} min • {printSaved.estimated_grams}g {material}
                 </span>
-                <span className="text-slate-400">{printSaved.note}</span>
+                <span className="text-slate-600">{printSaved.note}</span>
               </div>
             )}
           </div>

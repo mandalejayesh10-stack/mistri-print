@@ -216,33 +216,33 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
   return (
     <div className="space-y-6">
       {/* Capture Controls Card */}
-      <div className="bg-[#132226] rounded-2xl border border-white/10 p-4 sm:p-6 space-y-4">
+      <div className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-4 sm:p-6 space-y-4 comic-shadow">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold text-white">
+            <h2 className="font-display text-lg font-bold text-[#0F294D]">
               Smart Part Scanner & Calibration
             </h2>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-600">
               Place the broken part on the ArUco calibration mat. Capture multiple views for best accuracy.
             </p>
           </div>
           <button
             type="button"
             onClick={toggleVoiceCommand}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border-2 transition cursor-pointer ${
               listening
-                ? "bg-red-500/20 border-red-400/50 text-red-300"
-                : "bg-[#0B1619] hover:border-[#5EFF88]/50 border-white/15 text-slate-200"
+                ? "bg-red-50 border-[#DC2626] text-[#DC2626]"
+                : "bg-blue-50 hover:bg-blue-100 border-[#1D4ED8]/30 text-[#1D4ED8]"
             }`}
           >
-            {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-[#5EFF88]" />}
+            {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-[#DC2626]" />}
             {listening ? "Listening (Hindi/EN)..." : "Voice Command"}
           </button>
         </div>
 
-        <p className="text-xs font-mono-tech text-slate-300 bg-[#0B1619] px-3.5 py-2.5 rounded-xl border border-white/10">
+        <p className="text-xs font-mono-tech text-[#0F294D] bg-[#FACC15]/25 px-3.5 py-2.5 rounded-xl border border-[#FACC15]">
           {t.voiceHint}
-          {voiceTranscript && <span className="ml-2 font-bold text-[#5EFF88]">{voiceTranscript}</span>}
+          {voiceTranscript && <span className="ml-2 font-bold text-[#1D4ED8]">{voiceTranscript}</span>}
         </p>
 
         {/* Capture Angle Selector */}
@@ -252,10 +252,10 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
               key={ang.id}
               type="button"
               onClick={() => setCaptureAngle(ang.id)}
-              className={`py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+              className={`py-2.5 px-3 rounded-xl text-sm font-bold border-2 transition cursor-pointer ${
                 captureAngle === ang.id
-                  ? "bg-[#5EFF88] text-[#0B1619] border-[#5EFF88] font-bold"
-                  : "bg-[#0B1619] text-slate-300 border-white/10 hover:border-white/25"
+                  ? "bg-[#1D4ED8] text-white border-[#1D4ED8]"
+                  : "bg-white text-[#0F294D] border-slate-200 hover:border-[#1D4ED8]"
               }`}
             >
               {ang.label}
@@ -266,7 +266,7 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
         {/* Part Name Hint & Manual Category Override */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-[#0F294D] mb-1">
               Part Name / Description (used by Safety Engine)
             </label>
             <input
@@ -274,17 +274,17 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
               value={partHint}
               onChange={(e) => setPartHint(e.target.value)}
               placeholder="e.g. Wardrobe Cabinet Knob, Plastic Clip"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm focus:outline-none focus:border-[#5EFF88]"
+              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm focus:outline-none focus:border-[#1D4ED8]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-[#0F294D] mb-1">
               Category Override (optional)
             </label>
             <select
               value={manualCategory}
               onChange={(e) => setManualCategory(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm focus:outline-none focus:border-[#5EFF88]"
+              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm font-semibold focus:outline-none focus:border-[#1D4ED8]"
             >
               <option value="">Auto-detect via OpenCV</option>
               {CATEGORY_OPTIONS.map((c) => (
@@ -301,7 +301,7 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
           <button
             type="button"
             onClick={cameraActive ? captureFromCamera : startCamera}
-            className="min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm cursor-pointer transition"
+            className="min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-sm cursor-pointer transition"
           >
             <Camera className="w-5 h-5" />
             {cameraActive ? "Capture Frame Now" : t.openCamera}
@@ -310,7 +310,7 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0B1619] hover:bg-[#172a2f] border border-white/15 text-white font-semibold text-sm cursor-pointer transition"
+            className="min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#DC2626] hover:bg-[#b91c1c] text-white font-bold text-sm cursor-pointer transition"
           >
             <Upload className="w-5 h-5" />
             {t.uploadPhoto}
@@ -328,24 +328,24 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
             type="button"
             onClick={loadSampleKnob}
             disabled={loading}
-            className="min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#5EFF88] hover:bg-[#4ae874] text-[#0B1619] font-display font-bold text-sm comic-shadow-mint cursor-pointer transition"
+            className="min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#FACC15] hover:bg-[#eab308] text-[#0F294D] border-2 border-[#0F294D] font-display font-bold text-sm comic-shadow-mint cursor-pointer transition"
           >
-            <Sparkles className="w-5 h-5" />
+            <Sparkles className="w-5 h-5 text-[#DC2626]" />
             {t.useSample}
           </button>
         </div>
 
         {cameraError && (
-          <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-sm">
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm">
             {cameraError}
           </div>
         )}
 
         {/* Live Camera Viewfinder */}
-        <div className={cameraActive ? "relative rounded-xl overflow-hidden bg-black border border-[#5EFF88]/40" : "hidden"}>
+        <div className={cameraActive ? "relative rounded-xl overflow-hidden bg-black border-2 border-[#1D4ED8]" : "hidden"}>
           <video ref={videoRef} className="w-full max-h-[360px] object-cover" playsInline muted />
-          <div className="absolute inset-6 border-2 border-dashed border-[#5EFF88]/85 rounded-xl pointer-events-none flex items-end justify-center pb-3">
-            <span className="bg-[#0B1619]/85 text-[#5EFF88] font-mono-tech text-xs px-3 py-1 rounded-full border border-[#5EFF88]/30">
+          <div className="absolute inset-6 border-2 border-dashed border-[#FACC15] rounded-xl pointer-events-none flex items-end justify-center pb-3">
+            <span className="bg-[#0F294D]/90 text-[#FACC15] font-mono-tech text-xs px-3 py-1 rounded-full">
               Align part + 4 ArUco corner markers inside frame
             </span>
           </div>
@@ -354,16 +354,16 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
       </div>
 
       {loading && (
-        <div className="bg-[#132226] rounded-2xl border border-[#5EFF88]/30 p-8 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-8 h-8 text-[#5EFF88] animate-spin" />
-          <p className="text-sm font-mono-tech text-slate-200">
+        <div className="bg-white rounded-2xl border-2 border-[#1D4ED8] p-8 flex flex-col items-center justify-center gap-3">
+          <Loader2 className="w-8 h-8 text-[#1D4ED8] animate-spin" />
+          <p className="text-sm font-mono-tech text-[#0F294D] font-semibold">
             Running OpenCV ArUco calibration, perspective correction & contour segmentation...
           </p>
         </div>
       )}
 
       {error && (
-        <div className="bg-red-500/15 border border-red-400/40 text-red-200 p-4 rounded-xl text-sm font-medium">
+        <div className="bg-red-50 border-2 border-[#DC2626] text-[#DC2626] p-4 rounded-xl text-sm font-semibold">
           {error}
         </div>
       )}
@@ -372,16 +372,16 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
       {result && !loading && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left: CV Overlay & Recognition */}
-          <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
+          <div className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-5 space-y-4 comic-shadow">
             <div className="flex items-center justify-between">
-              <h3 className="font-display font-bold text-white">
+              <h3 className="font-display font-bold text-[#0F294D]">
                 OpenCV Segmentation & Calibration
               </h3>
               <span
-                className={`px-2.5 py-1 rounded-full text-xs font-mono-tech font-semibold ${
+                className={`px-2.5 py-1 rounded-full text-xs font-mono-tech font-bold ${
                   result.aruco_detected
-                    ? "bg-[#5EFF88]/15 text-[#5EFF88] border border-[#5EFF88]/30"
-                    : "bg-amber-500/15 text-amber-300 border border-amber-400/30"
+                    ? "bg-[#FACC15] text-[#0F294D]"
+                    : "bg-red-100 text-[#DC2626]"
                 }`}
               >
                 {result.aruco_detected
@@ -394,35 +394,35 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
               <img
                 src={result.preview_overlay_base64}
                 alt="OpenCV segmented overlay"
-                className="w-full rounded-xl border border-white/10 object-contain max-h-[300px] bg-[#0B1619]"
+                className="w-full rounded-xl border border-slate-200 object-contain max-h-[300px] bg-slate-50"
               />
             )}
 
-            <div className="grid grid-cols-2 gap-3 text-sm bg-[#0B1619] p-3.5 rounded-xl border border-white/10">
+            <div className="grid grid-cols-2 gap-3 text-sm bg-blue-50 p-3.5 rounded-xl border border-blue-200">
               <div>
-                <div className="text-xs text-slate-400">Detected Component</div>
-                <div className="font-bold text-white">{result.recognized_label}</div>
+                <div className="text-xs text-slate-500">Detected Component</div>
+                <div className="font-bold text-[#0F294D]">{result.recognized_label}</div>
               </div>
               <div>
-                <div className="text-xs text-slate-400">Confidence</div>
-                <div className="font-mono-tech font-bold text-[#5EFF88]">
+                <div className="text-xs text-slate-500">Confidence</div>
+                <div className="font-mono-tech font-bold text-[#1D4ED8]">
                   {Math.round(result.recognition_confidence * 100)}%
                 </div>
               </div>
               <div>
-                <div className="text-xs text-slate-400">Suggested Template</div>
-                <div className="font-semibold text-slate-200">{result.suggested_template}</div>
+                <div className="text-xs text-slate-500">Suggested Template</div>
+                <div className="font-semibold text-[#0F294D]">{result.suggested_template}</div>
               </div>
               <div>
-                <div className="text-xs text-slate-400">Perspective Corrected</div>
-                <div className="font-semibold text-slate-200">
+                <div className="text-xs text-slate-500">Perspective Corrected</div>
+                <div className="font-semibold text-[#0F294D]">
                   {result.perspective_corrected ? "Yes (4-point warp)" : "No"}
                 </div>
               </div>
             </div>
 
-            <div className="text-xs text-slate-400">
-              <strong className="text-slate-200">Method:</strong> {result.confidence_method}
+            <div className="text-xs text-slate-600">
+              <strong className="text-[#0F294D]">Method:</strong> {result.confidence_method}
             </div>
 
             {result.image_quality_warnings.length > 0 && (
@@ -430,9 +430,9 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
                 {result.image_quality_warnings.map((w, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2 text-xs text-amber-200 bg-amber-500/15 border border-amber-400/30 p-2.5 rounded-lg"
+                    className="flex items-start gap-2 text-xs text-amber-900 bg-amber-50 border border-amber-300 p-2.5 rounded-lg"
                   >
-                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
                     <span>{w}</span>
                   </div>
                 ))}
@@ -441,27 +441,27 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
           </div>
 
           {/* Right: Measurements & Safety Gate */}
-          <div className="bg-[#132226] rounded-2xl border border-white/10 p-5 space-y-4">
+          <div className="bg-white rounded-2xl border-2 border-[#0F294D]/15 p-5 space-y-4 comic-shadow">
             <div className="flex items-center justify-between">
-              <h3 className="font-display font-bold text-white">
+              <h3 className="font-display font-bold text-[#0F294D]">
                 Smart Measurement Engine (mm)
               </h3>
-              <span className="text-xs font-mono-tech text-[#5EFF88]">
+              <span className="text-xs font-mono-tech font-bold text-[#1D4ED8]">
                 {result.pixels_per_mm ? `${result.pixels_per_mm} px/mm` : ""}
               </span>
             </div>
 
             {result.safety_status === "restricted" ? (
-              <div className="p-4 rounded-xl bg-red-500/15 border border-red-400/40 text-red-200 flex items-start gap-3">
-                <ShieldAlert className="w-6 h-6 text-red-400 shrink-0" />
+              <div className="p-4 rounded-xl bg-red-50 border-2 border-[#DC2626] text-[#DC2626] flex items-start gap-3">
+                <ShieldAlert className="w-6 h-6 shrink-0" />
                 <div className="text-sm">
-                  <div className="font-bold text-white">Safety Restriction Triggered</div>
+                  <div className="font-bold">Safety Restriction Triggered</div>
                   <p className="mt-1">{result.safety_message}</p>
                 </div>
               </div>
             ) : (
-              <div className="p-3 rounded-xl bg-[#5EFF88]/10 border border-[#5EFF88]/30 text-[#5EFF88] flex items-center gap-2 text-xs font-medium">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <div className="p-3 rounded-xl bg-blue-50 border border-[#1D4ED8]/30 text-[#0F294D] flex items-center gap-2 text-xs font-semibold">
+                <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0" />
                 <span>{result.safety_message}</span>
               </div>
             )}
@@ -470,11 +470,11 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
               {editedMeasurements.map((m) => (
                 <div
                   key={m.key}
-                  className="flex items-center justify-between gap-3 p-3 rounded-xl border border-white/10 bg-[#0B1619]"
+                  className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50"
                 >
                   <div>
-                    <div className="text-sm font-semibold text-white">{m.label}</div>
-                    <div className="text-[11px] text-slate-400 font-mono-tech">
+                    <div className="text-sm font-bold text-[#0F294D]">{m.label}</div>
+                    <div className="text-[11px] text-slate-500 font-mono-tech">
                       ±{m.uncertainty_mm} mm • {m.source.replace(/_/g, " ")}
                     </div>
                   </div>
@@ -484,16 +484,16 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
                       step="0.1"
                       value={m.value_mm}
                       onChange={(e) => handleMeasurementChange(m.key, e.target.value)}
-                      className="w-24 px-2.5 py-2 rounded-lg border border-white/15 text-right font-mono-tech font-bold text-sm bg-[#132226] text-[#5EFF88] focus:outline-none focus:border-[#5EFF88]"
+                      className="w-24 px-2.5 py-2 rounded-lg border-2 border-slate-300 text-right font-mono-tech font-bold text-sm bg-white text-[#1D4ED8] focus:outline-none focus:border-[#1D4ED8]"
                     />
-                    <span className="text-xs font-mono-tech text-slate-400">mm</span>
+                    <span className="text-xs font-mono-tech text-slate-500">mm</span>
                   </div>
                 </div>
               ))}
             </div>
 
             {result.missing_measurements.length > 0 && (
-              <div className="text-xs text-blue-200 bg-blue-500/15 border border-blue-400/30 p-3 rounded-xl">
+              <div className="text-xs text-[#0F294D] bg-[#FACC15]/20 border border-[#FACC15] p-3 rounded-xl">
                 <strong>Manual / Multi-angle check recommended:</strong>{" "}
                 {result.missing_measurements.join(", ")}
               </div>
@@ -503,7 +503,7 @@ export default function SmartScanner({ t, onSendToCad }: SmartScannerProps) {
               type="button"
               disabled={result.safety_status === "restricted"}
               onClick={proceedToCad}
-              className="w-full min-h-12 flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#5EFF88] hover:bg-[#4ae874] disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-[#0B1619] font-display font-bold text-sm comic-shadow-mint cursor-pointer transition"
+              className="w-full min-h-12 flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#FACC15] hover:bg-[#eab308] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-[#0F294D] border-2 border-[#0F294D] font-display font-bold text-sm comic-shadow-mint cursor-pointer transition"
             >
               <span>Generate Parametric 3D Model</span>
               <ArrowRight className="w-4 h-4" />

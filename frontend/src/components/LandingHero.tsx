@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   Cog,
   Ruler,
-  ShieldCheck,
   Sparkles,
   Terminal,
   Wrench,
@@ -115,7 +114,6 @@ export default function LandingHero({
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Staggered hero entrance
         gsap.from(".hero-stagger", {
           y: 28,
           opacity: 0,
@@ -124,7 +122,6 @@ export default function LandingHero({
           ease: "power3.out",
         });
 
-        // Cartoon squash-and-stretch entrance + continuous playful hop
         gsap.fromTo(
           ".mascot-bounce",
           { scale: 0.5, y: 40, rotation: -10 },
@@ -146,17 +143,15 @@ export default function LandingHero({
           ease: "sine.inOut",
         });
 
-        // Squish shadow synced with mascot hop
         gsap.to(".mascot-shadow", {
           scaleX: 0.8,
-          opacity: 0.35,
+          opacity: 0.25,
           duration: 0.75,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
         });
 
-        // Spinning cartoon gear
         gsap.to(".spin-gear", {
           rotation: 360,
           duration: 8,
@@ -164,7 +159,6 @@ export default function LandingHero({
           ease: "none",
         });
 
-        // Laser scanner beam sweeping up & down
         gsap.to(".laser-beam", {
           y: 170,
           duration: 1.9,
@@ -173,7 +167,6 @@ export default function LandingHero({
           ease: "sine.inOut",
         });
 
-        // Continuous telemetry marquee
         gsap.to(".marquee-track", {
           xPercent: -50,
           duration: 22,
@@ -181,7 +174,6 @@ export default function LandingHero({
           ease: "none",
         });
 
-        // Floating cartoon badges
         gsap.to(".cartoon-float", {
           y: -8,
           duration: 2.0,
@@ -191,7 +183,6 @@ export default function LandingHero({
           stagger: 0.25,
         });
 
-        // ScrollTrigger workflow cards
         gsap.fromTo(
           ".workflow-card",
           { y: 28, scale: 0.96 },
@@ -209,7 +200,6 @@ export default function LandingHero({
           }
         );
 
-        // Scroll-scrubbed progress bar at top
         gsap.to(".scroll-progress-bar", {
           scaleX: 1,
           ease: "none",
@@ -255,26 +245,26 @@ export default function LandingHero({
           y: ((e.clientY - rect.top) / rect.height) * 100,
         });
       }}
-      className="relative min-h-screen bg-[#0B1619] text-slate-100 bg-blueprint-grid overflow-x-hidden"
+      className="relative min-h-screen bg-[#F8FAFC] text-[#0F294D] bg-blueprint-grid overflow-x-hidden"
     >
-      {/* Interactive Cursor-Reactive Spotlight (Ethiack-inspired) */}
+      {/* Interactive Cursor-Reactive Blue/Yellow Spotlight */}
       <div
         className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
         style={{
-          background: `radial-gradient(650px circle at ${mousePos.x}% ${mousePos.y}%, rgba(94, 255, 136, 0.08), transparent 60%)`,
+          background: `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(250, 204, 21, 0.14), transparent 60%)`,
         }}
       />
 
-      {/* Top Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent">
-        <div className="scroll-progress-bar h-full bg-[#5EFF88] origin-left scale-x-0" />
+      {/* Top Scroll Progress Bar (Red-Yellow-Blue) */}
+      <div className="fixed top-0 left-0 right-0 h-[4px] z-50 bg-transparent">
+        <div className="scroll-progress-bar h-full bg-gradient-to-r from-[#DC2626] via-[#FACC15] to-[#1D4ED8] origin-left scale-x-0" />
       </div>
 
-      {/* Sticky Glass Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B1619]/85 backdrop-blur-md">
+      {/* Sticky Royal Blue Header */}
+      <header className="sticky top-0 z-40 border-b-2 border-[#1D4ED8]/20 bg-white/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white p-0.5 border-2 border-[#5EFF88] flex items-center justify-center overflow-hidden comic-shadow">
+            <div className="w-10 h-10 rounded-xl bg-white p-0.5 border-2 border-[#1D4ED8] flex items-center justify-center overflow-hidden comic-shadow">
               <img
                 src="/mascot-mistri.png"
                 alt="Mistri Print Logo"
@@ -282,10 +272,10 @@ export default function LandingHero({
               />
             </div>
             <div>
-              <div className="font-display font-bold text-white tracking-tight leading-none">
+              <div className="font-display font-bold text-[#0F294D] tracking-tight leading-none">
                 {t.appName}
               </div>
-              <div className="text-[11px] font-mono-tech text-[#5EFF88] mt-0.5">
+              <div className="text-[11px] font-mono-tech text-[#DC2626] font-bold mt-0.5">
                 v1.0 • REVERSE_CAD_ENGINE
               </div>
             </div>
@@ -296,7 +286,7 @@ export default function LandingHero({
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
               aria-label="Language"
-              className="px-2.5 py-1.5 rounded-lg border border-white/15 bg-[#132226] text-xs font-semibold text-slate-100 focus:outline-none focus:border-[#5EFF88]"
+              className="px-2.5 py-1.5 rounded-lg border-2 border-[#1D4ED8]/25 bg-white text-xs font-bold text-[#0F294D] focus:outline-none focus:border-[#1D4ED8]"
             >
               <option value="en">English</option>
               <option value="hi">हिंदी</option>
@@ -305,7 +295,7 @@ export default function LandingHero({
             <button
               type="button"
               onClick={scrollToAuth}
-              className="px-3.5 py-2 rounded-xl border border-white/15 bg-[#132226] hover:border-[#5EFF88]/60 text-xs font-semibold text-white transition cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold transition cursor-pointer"
             >
               {t.loginBtn}
             </button>
@@ -318,38 +308,40 @@ export default function LandingHero({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Copy & Live Streaming Console */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="hero-stagger inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#132226] border border-[#5EFF88]/30 text-[#5EFF88] text-xs font-mono-tech">
-              <span className="w-2 h-2 rounded-full bg-[#5EFF88] animate-pulse" />
+            <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FACC15] border-2 border-[#0F294D] text-[#0F294D] text-xs font-mono-tech font-bold comic-shadow">
+              <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
               SMARTPHONE → OPENCV → STL / 3MF
             </div>
 
-            <h1 className="hero-stagger font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-white leading-[1.08]">
+            <h1 className="hero-stagger font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-[#0F294D] leading-[1.08]">
               {t.tagline}
             </h1>
 
-            <p className="hero-stagger text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-              Built for local <strong className="text-white">mistris</strong> and repair workshops.
+            <p className="hero-stagger text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+              Built for local <strong className="text-[#1D4ED8]">mistris</strong> and repair workshops.
               Scan a broken cabinet knob, clip, cap, or latch on an ArUco mat — get millimeter
               measurements and a ready-to-print 3D file in minutes.
             </p>
 
-            {/* Ethiack-style Streaming Live Pipeline Console */}
-            <div className="hero-stagger rounded-2xl bg-[#071012] border border-white/12 p-4 font-mono-tech text-xs space-y-1.5 shadow-lg">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2 text-[11px] text-slate-400">
-                <span className="flex items-center gap-1.5 text-[#5EFF88]">
+            {/* Live Pipeline Console (Royal Blue & Yellow) */}
+            <div className="hero-stagger rounded-2xl bg-[#0F294D] border-2 border-[#1D4ED8] p-4 font-mono-tech text-xs space-y-1.5 shadow-lg">
+              <div className="flex items-center justify-between border-b border-white/15 pb-2 mb-2 text-[11px] text-blue-200">
+                <span className="flex items-center gap-1.5 text-[#FACC15] font-bold">
                   <Terminal className="w-3.5 h-3.5" /> mistri-pipeline.log
                 </span>
-                <span>LIVE TELEMETRY</span>
+                <span className="text-[#DC2626] bg-white px-2 py-0.5 rounded-full font-bold text-[10px]">
+                  LIVE
+                </span>
               </div>
               {CONSOLE_LOGS.slice(0, logLineIdx).map((line, i) => (
                 <div
                   key={i}
                   className={
                     i === 0
-                      ? "text-[#5EFF88]"
+                      ? "text-[#FACC15]"
                       : i === logLineIdx - 1
                       ? "text-white font-semibold"
-                      : "text-slate-400"
+                      : "text-blue-200"
                   }
                 >
                   {line}
@@ -361,16 +353,16 @@ export default function LandingHero({
               <button
                 type="button"
                 onClick={onDemoLogin}
-                className="min-h-13 px-6 py-3.5 rounded-xl bg-[#5EFF88] hover:bg-[#4ae874] text-[#0B1619] font-display font-bold text-sm flex items-center justify-center gap-2 comic-shadow-mint transition cursor-pointer"
+                className="min-h-13 px-6 py-3.5 rounded-xl bg-[#FACC15] hover:bg-[#eab308] text-[#0F294D] border-2 border-[#0F294D] font-display font-bold text-sm flex items-center justify-center gap-2 comic-shadow-mint transition cursor-pointer"
               >
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4 text-[#DC2626]" />
                 <span>{t.demoLoginBtn}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={scrollToAuth}
-                className="min-h-13 px-5 py-3.5 rounded-xl bg-[#132226] hover:bg-[#192d33] text-white font-semibold text-sm border border-white/15 flex items-center justify-center gap-2 transition cursor-pointer"
+                className="min-h-13 px-5 py-3.5 rounded-xl bg-[#DC2626] hover:bg-[#b91c1c] text-white font-bold text-sm border-2 border-[#0F294D] comic-shadow flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 {t.loginTitle}
               </button>
@@ -379,35 +371,34 @@ export default function LandingHero({
 
           {/* Right: Cartoon Mascot + Live Rotating 3D Wireframe Knob Stage */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl bg-gradient-to-br from-[#132226] to-[#0D1A1E] border border-white/15 p-6 sm:p-7 overflow-hidden">
-              {/* Sweeping Laser Scanner Beam */}
-              <div className="laser-beam pointer-events-none absolute left-0 right-0 top-6 h-[2px] bg-gradient-to-r from-transparent via-[#5EFF88]/70 to-transparent z-20" />
+            <div className="relative rounded-3xl bg-[#0F294D] border-4 border-[#1D4ED8] p-6 sm:p-7 overflow-hidden shadow-xl">
+              {/* Sweeping Yellow Laser Scanner Beam */}
+              <div className="laser-beam pointer-events-none absolute left-0 right-0 top-6 h-[3px] bg-gradient-to-r from-transparent via-[#FACC15] to-transparent z-20" />
 
               {/* Spinning Cartoon Gear Decoration */}
-              <div className="spin-gear absolute -right-6 -top-6 text-[#5EFF88]/15 pointer-events-none">
+              <div className="spin-gear absolute -right-6 -top-6 text-[#FACC15]/20 pointer-events-none">
                 <Cog className="w-28 h-28" />
               </div>
 
               {/* Cartoon Speech Bubble */}
               <div className="flex items-center justify-between gap-3 mb-4">
-                <div className="cartoon-float inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white text-[#0B1619] text-xs font-display font-bold comic-shadow">
-                  <Wrench className="w-3.5 h-3.5 text-blue-600" />
+                <div className="cartoon-float inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white text-[#0F294D] text-xs font-display font-bold border-2 border-[#FACC15] comic-shadow">
+                  <Wrench className="w-3.5 h-3.5 text-[#DC2626]" />
                   <span>{mascotTip}</span>
                 </div>
-                <span className="text-[11px] font-mono-tech text-[#5EFF88] bg-[#0B1619] px-2.5 py-1 rounded-full border border-[#5EFF88]/30">
+                <span className="text-[11px] font-mono-tech font-bold text-[#0F294D] bg-[#FACC15] px-2.5 py-1 rounded-full">
                   LIVE 3D + MASCOT
                 </span>
               </div>
 
               {/* Mascot + Interactive 3D CAD Stage Side-by-Side */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                {/* Cartoon Mascot with Squash & Shadow */}
                 <div className="flex flex-col items-center">
                   <button
                     type="button"
                     onClick={handleMascotClick}
                     title="Click Mistri!"
-                    className="mascot-bounce mascot-hop relative w-40 h-40 rounded-full bg-white p-2 border-4 border-[#5EFF88] comic-shadow cursor-pointer"
+                    className="mascot-bounce mascot-hop relative w-40 h-40 rounded-full bg-white p-2 border-4 border-[#FACC15] comic-shadow cursor-pointer"
                   >
                     <img
                       src="/mascot-mistri.png"
@@ -415,26 +406,26 @@ export default function LandingHero({
                       className="w-full h-full object-contain rounded-full"
                     />
                   </button>
-                  <div className="mascot-shadow w-28 h-3 rounded-full bg-black/60 blur-xs mt-2" />
-                  <span className="text-[11px] font-mono-tech text-slate-400 mt-1">
+                  <div className="mascot-shadow w-28 h-3 rounded-full bg-black/50 blur-xs mt-2" />
+                  <span className="text-[11px] font-mono-tech text-[#FACC15] font-bold mt-1">
                     Tap Mistri! ({sparkCount} sparks)
                   </span>
                 </div>
 
                 {/* Live Rotating Three.js Wireframe + Solid Part */}
-                <div className="rounded-2xl bg-[#071012] border border-white/10 p-3 text-center">
+                <div className="rounded-2xl bg-[#091A34] border-2 border-[#1D4ED8] p-3 text-center">
                   <HeroKnob3D partType={previewPart} />
                   <div className="text-xs font-bold text-white mt-1">
                     {PART_SPECS[previewPart].label}
                   </div>
-                  <div className="text-[11px] font-mono-tech text-[#5EFF88]">
+                  <div className="text-[11px] font-mono-tech text-[#FACC15]">
                     {PART_SPECS[previewPart].spec}
                   </div>
                 </div>
               </div>
 
               {/* Interactive Part Selector Pills */}
-              <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2 justify-center sm:justify-start">
+              <div className="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2 justify-center sm:justify-start">
                 {(Object.keys(PART_SPECS) as Array<keyof typeof PART_SPECS>).map((k) => (
                   <button
                     key={k}
@@ -443,10 +434,10 @@ export default function LandingHero({
                       setPreviewPart(k);
                       setMascotTip(PART_SPECS[k].tip);
                     }}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border-2 cursor-pointer transition ${
                       previewPart === k
-                        ? "bg-[#5EFF88] text-[#0B1619] border-[#5EFF88] font-bold"
-                        : "bg-[#0B1619] text-slate-300 border-white/15 hover:border-[#5EFF88]/50"
+                        ? "bg-[#FACC15] text-[#0F294D] border-[#FACC15]"
+                        : "bg-[#1D4ED8] text-white border-[#1D4ED8] hover:bg-[#2563EB]"
                     }`}
                   >
                     {PART_SPECS[k].label}
@@ -458,23 +449,23 @@ export default function LandingHero({
         </div>
       </section>
 
-      {/* Infinite Telemetry Marquee Strip */}
-      <div className="relative z-10 border-y border-white/10 bg-[#071012]/90 py-3 overflow-hidden">
-        <div className="marquee-track flex whitespace-nowrap gap-8 font-mono-tech text-xs text-[#5EFF88] w-max">
+      {/* Infinite Telemetry Marquee Strip (Red / Yellow / Blue / White) */}
+      <div className="relative z-10 border-y-2 border-[#0F294D] bg-[#DC2626] py-3 overflow-hidden">
+        <div className="marquee-track flex whitespace-nowrap gap-8 font-mono-tech text-xs font-bold text-white w-max">
           {[1, 2].map((dup) => (
             <div key={dup} className="flex items-center gap-8">
               <span>[ARUCO_4X4_50_CALIBRATED]</span>
-              <span className="text-slate-500">•</span>
+              <span className="text-[#FACC15]">★</span>
               <span>[OPENCV_PERSPECTIVE_WARP]</span>
-              <span className="text-slate-500">•</span>
+              <span className="text-[#FACC15]">★</span>
               <span>[WATERTIGHT_STL_3MF]</span>
-              <span className="text-slate-500">•</span>
+              <span className="text-[#FACC15]">★</span>
               <span>[HINDI_MARATHI_VOICE_READY]</span>
-              <span className="text-slate-500">•</span>
+              <span className="text-[#FACC15]">★</span>
               <span>[CONSERVATIVE_SAFETY_GATE]</span>
-              <span className="text-slate-500">•</span>
+              <span className="text-[#FACC15]">★</span>
               <span>[POST_PRINT_FIT_VERIFY]</span>
-              <span className="text-slate-500">•</span>
+              <span className="text-[#FACC15]">★</span>
             </div>
           ))}
         </div>
@@ -484,14 +475,14 @@ export default function LandingHero({
       <section className="workflow-section relative z-10 max-w-7xl mx-auto px-4 py-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div>
-            <div className="text-xs font-mono-tech text-[#5EFF88] uppercase tracking-wider">
+            <div className="text-xs font-mono-tech font-bold text-[#DC2626] uppercase tracking-wider">
               HOW MISTRI PRINT WORKS
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F294D] mt-1">
               From Broken Part to Verified Print in 4 Steps
             </h2>
           </div>
-          <span className="text-xs font-mono-tech text-slate-400">
+          <span className="text-xs font-mono-tech font-semibold text-[#1D4ED8]">
             Voice ready: &quot;Photo kheecho&quot; • &quot;Scan karo&quot;
           </span>
         </div>
@@ -502,67 +493,71 @@ export default function LandingHero({
               step: "01",
               title: "Snap Broken Part",
               desc: "Place the broken knob, clip, or latch on the ArUco calibration mat and capture with your smartphone.",
-              icon: <Camera className="w-5 h-5 text-[#5EFF88]" />,
+              icon: <Camera className="w-5 h-5 text-[#1D4ED8]" />,
+              badgeBg: "bg-[#1D4ED8] text-white",
             },
             {
               step: "02",
               title: "AI Measures in mm",
               desc: "OpenCV corrects perspective distortion, segments the contour, and estimates millimeter dimensions.",
-              icon: <Ruler className="w-5 h-5 text-blue-400" />,
+              icon: <Ruler className="w-5 h-5 text-[#DC2626]" />,
+              badgeBg: "bg-[#DC2626] text-white",
             },
             {
               step: "03",
               title: "Customize 3D CAD",
               desc: "Tweak diameter, height, or screw bore in the live Three.js viewport and export binary STL or 3MF.",
-              icon: <Box className="w-5 h-5 text-[#5EFF88]" />,
+              icon: <Box className="w-5 h-5 text-[#0F294D]" />,
+              badgeBg: "bg-[#FACC15] text-[#0F294D]",
             },
             {
               step: "04",
               title: "Print & Verify Fit",
               desc: "Save your printer profile (PETG/PLA+) and run post-print dimensional fit verification.",
-              icon: <CheckCircle2 className="w-5 h-5 text-emerald-400" />,
+              icon: <CheckCircle2 className="w-5 h-5 text-[#1D4ED8]" />,
+              badgeBg: "bg-[#0F294D] text-white",
             },
           ].map((item) => (
             <div
               key={item.step}
-              className="workflow-card rounded-2xl bg-[#132226] border border-white/10 hover:border-[#5EFF88]/50 hover:-translate-y-1 p-5 space-y-3 transition"
+              className="workflow-card rounded-2xl bg-white border-2 border-[#0F294D]/15 hover:border-[#1D4ED8] hover:-translate-y-1 p-5 space-y-3 transition comic-shadow"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-[#0B1619] text-[#5EFF88] border border-white/10">
+                <span className={`font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg ${item.badgeBg}`}>
                   STEP {item.step}
                 </span>
-                <div className="p-2 rounded-xl bg-[#0B1619] border border-white/10">{item.icon}</div>
+                <div className="p-2 rounded-xl bg-[#F8FAFC] border border-slate-200">{item.icon}</div>
               </div>
-              <h3 className="font-display font-bold text-lg text-white">{item.title}</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">{item.desc}</p>
+              <h3 className="font-display font-bold text-lg text-[#0F294D]">{item.title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Workshop Sign In / Register Section */}
-      <section ref={authRef} className="relative z-10 max-w-7xl mx-auto px-4 py-12 border-t border-white/10">
-        <div className="max-w-md mx-auto bg-[#132226] rounded-3xl border border-white/12 p-6 sm:p-8 shadow-xl space-y-5">
+      <section ref={authRef} className="relative z-10 max-w-7xl mx-auto px-4 py-12 border-t border-slate-200">
+        <div className="max-w-md mx-auto bg-white rounded-3xl border-2 border-[#0F294D] p-6 sm:p-8 comic-shadow space-y-5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="font-display font-bold text-xl text-white">{t.loginTitle}</h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <h2 className="font-display font-bold text-xl text-[#0F294D]">{t.loginTitle}</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
                 Sign in with your workshop phone number & 4-digit PIN
               </p>
             </div>
-            <span className="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-[#5EFF88]/10 text-[#5EFF88] border border-[#5EFF88]/30 whitespace-nowrap shrink-0">
+            <span className="text-[11px] font-mono-tech font-bold px-2.5 py-1 rounded-full bg-[#FACC15] text-[#0F294D] whitespace-nowrap shrink-0">
               OFFLINE-FIRST
             </span>
           </div>
 
-          <div className="flex rounded-xl bg-[#0B1619] p-1 border border-white/10">
+          <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
             <button
               type="button"
               onClick={() => setAuthMode("login")}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
                 authMode === "login"
-                  ? "bg-[#5EFF88] text-[#0B1619]"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-[#1D4ED8] text-white"
+                  : "text-slate-600 hover:text-[#0F294D]"
               }`}
             >
               Phone Sign In
@@ -572,8 +567,8 @@ export default function LandingHero({
               onClick={() => setAuthMode("register")}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
                 authMode === "register"
-                  ? "bg-[#5EFF88] text-[#0B1619]"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-[#1D4ED8] text-white"
+                  : "text-slate-600 hover:text-[#0F294D]"
               }`}
             >
               New Workshop
@@ -589,27 +584,27 @@ export default function LandingHero({
                   value={regName}
                   onChange={(e) => setRegName(e.target.value)}
                   placeholder="Your Name (e.g. Suresh Mistri)"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#5EFF88]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm focus:outline-none focus:border-[#1D4ED8]"
                 />
                 <input
                   type="text"
                   value={regWorkshop}
                   onChange={(e) => setRegWorkshop(e.target.value)}
                   placeholder="Workshop Name"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#5EFF88]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm focus:outline-none focus:border-[#1D4ED8]"
                 />
                 <input
                   type="text"
                   value={regCity}
                   onChange={(e) => setRegCity(e.target.value)}
                   placeholder="City (e.g. Pune, Nashik)"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#5EFF88]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm focus:outline-none focus:border-[#1D4ED8]"
                 />
               </>
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#0F294D] mb-1">
                 Phone Number
               </label>
               <input
@@ -617,40 +612,40 @@ export default function LandingHero({
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm font-mono-tech focus:outline-none focus:border-[#5EFF88]"
+                className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm font-mono-tech focus:outline-none focus:border-[#1D4ED8]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">4-Digit PIN</label>
+              <label className="block text-xs font-bold text-[#0F294D] mb-1">4-Digit PIN</label>
               <input
                 type="password"
                 required
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-[#0B1619] text-white text-sm font-mono-tech focus:outline-none focus:border-[#5EFF88]"
+                className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-[#0F294D] text-sm font-mono-tech focus:outline-none focus:border-[#1D4ED8]"
               />
             </div>
 
             {authError && (
-              <div className="p-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs">
+              <div className="p-2.5 rounded-xl bg-red-50 border border-red-300 text-[#DC2626] text-xs font-semibold">
                 {authError}
               </div>
             )}
 
             <button
               type="submit"
-              className="w-full min-h-11 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm transition cursor-pointer"
+              className="w-full min-h-11 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-display font-bold text-sm transition cursor-pointer"
             >
               {t.loginBtn}
             </button>
           </form>
 
-          <div className="pt-3 border-t border-white/10">
+          <div className="pt-3 border-t border-slate-200">
             <button
               type="button"
               onClick={onDemoLogin}
-              className="w-full min-h-11 py-3 rounded-xl bg-[#5EFF88]/15 hover:bg-[#5EFF88]/25 text-[#5EFF88] font-display font-bold text-sm border border-[#5EFF88]/35 transition cursor-pointer"
+              className="w-full min-h-11 py-3 rounded-xl bg-[#FACC15] hover:bg-[#eab308] text-[#0F294D] font-display font-bold text-sm border-2 border-[#0F294D] transition cursor-pointer"
             >
               {t.demoLoginBtn}
             </button>

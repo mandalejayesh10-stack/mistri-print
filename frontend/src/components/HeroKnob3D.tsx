@@ -32,11 +32,11 @@ export default function HeroKnob3D({ partType }: HeroKnob3DProps) {
     const ambient = new THREE.AmbientLight(0xffffff, 0.8);
     scene.add(ambient);
 
-    const key = new THREE.DirectionalLight(0x5eff88, 1.4);
+    const key = new THREE.DirectionalLight(0xfacc15, 1.4);
     key.position.set(30, 50, 30);
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0x3b82f6, 0.9);
+    const rim = new THREE.DirectionalLight(0xef4444, 0.9);
     rim.position.set(-40, 20, -30);
     scene.add(rim);
 
@@ -70,18 +70,18 @@ export default function HeroKnob3D({ partType }: HeroKnob3DProps) {
     }
 
     const solidMat = new THREE.MeshStandardMaterial({
-      color: 0x1e3a8a,
+      color: 0x1d4ed8,
       roughness: 0.35,
       metalness: 0.25,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.9,
     });
 
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x5eff88,
+      color: 0xfacc15,
       wireframe: true,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.5,
     });
 
     let geo: THREE.BufferGeometry;

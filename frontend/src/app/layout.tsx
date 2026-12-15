@@ -36,7 +36,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#0B1619] text-slate-100 antialiased selection:bg-[#5EFF88]/30 selection:text-[#5EFF88]">
+      <body className="min-h-screen bg-[#F8FAFC] text-[#0F294D] antialiased selection:bg-[#FACC15]/40 selection:text-[#0F294D]">
         {children}
       </body>
     </html>
