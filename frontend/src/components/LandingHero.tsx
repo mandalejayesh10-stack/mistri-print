@@ -274,8 +274,12 @@ export default function LandingHero({
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B1619]/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#5EFF88] text-[#0B1619] flex items-center justify-center font-display font-bold text-lg comic-shadow">
-              M
+            <div className="w-10 h-10 rounded-xl bg-white p-0.5 border-2 border-[#5EFF88] flex items-center justify-center overflow-hidden comic-shadow">
+              <img
+                src="/mascot-mistri.png"
+                alt="Mistri Print Logo"
+                className="w-full h-full object-contain rounded-lg"
+              />
             </div>
             <div>
               <div className="font-display font-bold text-white tracking-tight leading-none">
